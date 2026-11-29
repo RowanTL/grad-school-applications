@@ -90,3 +90,30 @@ from the SoP. That was the right call.
 See the README ("The guiding principle"). Pointing at a gap the authors themselves name,
 like VHS's two-parameter persistence remark, TTE's time direction or SimLBR's DINOv2
 result, and saying "I want to understand this" is a perfectly good research interest.
+
+## Q6. Is TTE's summed loss like lexicase selection?
+
+**No, it's the opposite, and that contrast is the connection.**
+
+- **TTE** collapses three objectives into one scalar with fixed, hand-chosen weights
+  (L_con + 100·L_recon + 0.1·L_align, Eq. 8).
+- **Lexicase selection** (from Spector's group, the PushGP lineage) never aggregates. Each
+  selection event shuffles the test cases and filters the population case by case, keeping
+  only the best on each in turn. The point is that a specialist that solves a hard case
+  isn't averaged away by an overall fitness score.
+
+What makes the contrast defensible, from the paper:
+- The weights are never swept (only whole losses are removed), so how sensitive TTE is to
+  the balance is an untested question.
+- Each loss helps different tasks (Sec. 4.2).
+- In appendix Table 1, coordinate conditioning is better on EcoRegion and Housing but worse
+  on average: exactly the kind of trade-off an aggregate score hides.
+
+Your background for it: an evolutionary computation course, and a rewrite of PushGP in Rust
+(on your GitHub). If Jacobs asks how lexicase could apply to gradient training, look up
+gradient lexicase selection (Ding & Spector, ICLR 2022). **Unverified; check it before
+citing or discussing.**
+
+**Outcome:** the statement ends the TTE part with "I would like to learn how representation
+learning balances competing objectives, and whether ideas from evolutionary computing
+could be transferred." That's curiosity, not a proposal, which fits the guiding principle.

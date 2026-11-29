@@ -1,138 +1,195 @@
 # Statement Status and To-Do
 
-The state of each paragraph in `washu/personal_statement.tex` as of 2026-11-28.
+The state of each paragraph in `washu/personal_statement.tex`. Last updated 2026-11-28
+(second session: the Jacobs and Ju paragraphs are written; the rest was critiqued again).
+
+## What's left, at a glance
+
+| Paragraph | Status | Next step |
+|---|---|---|
+| 1. Opening (Minecraft) | Not revised | Rewrite around the research thread; mention the math degree. |
+| 2. Experience | Lightly edited | Fix "Telemore" and "based off"; give question, contribution and result for each role. |
+| 3. ICT | Lightly edited | Credit the speedup to its real cause; turn the last sentence into a transition. |
+| 4. Jacobs | **Done** | You're keeping it as is. Optional polish only. |
+| 5. Ju | **Done** | Optional polish only. |
+| 6. Closing | Lightly edited | Replace the generic phrases with one specific sentence per advisor. |
+| Structure | Unresolved | The opening has to set up the geometry/topology thread. |
+
+**Suggested order:**
+1. Fix the errors (quick, highest cost): Telomere, "based off", the ICT speedup cause, the missing math degree.
+2. Rewrite the opening around the thread. This changes how everything else reads.
+3. Rewrite the closing with specific sentences for each advisor.
+4. Tighten the experience and ICT paragraphs.
+
+---
+
+## Facts to keep accurate
+
+- **The manifolds study is informal, not an official independent study.** You study smooth
+  manifolds with a professor and one classmate; it isn't on the transcript. Describe it as
+  "studying smooth manifolds with a professor and a classmate" (or name the professor if
+  they're a recommender). Never call it an independent study.
+- **Topology** was an official independent study (completed). **TDA** is an official
+  independent study, Spring 2027, covering persistent homology.
+- The manifolds study is mentioned once, in the Jacobs paragraph. Keep it out of the Ju
+  paragraph so it isn't repeated.
+- **Evolutionary computation:** you took a course and rewrote PushGP in Rust (on your
+  GitHub). It's introduced in the Jacobs paragraph. Consider putting the repo link on the CV.
+- **Career goal:** you want to run your own company *and* do research. You told Dr. Jacobs
+  about the company on a call in summer 2026, so the statement must stay consistent with that.
 
 ## Overall structure problem (unresolved)
 
-The draft reads as a list of things you did and read, not as a statement of the research
-you want to do. A reader can't say in one sentence what you want to work on.
+The opening says your interests "center on computer vision and graphics", but the lab
+paragraphs are about **geometry and topology**: of learned representations (SimLBR's
+manifold question) and of shapes (VHS, Rong & Ju). A reader should know that thread from
+the first paragraph; right now it only becomes clear in paragraph five.
 
-**The suggested unifying thread:** geometry and topology, of shapes *and* of learned
-representations. It ties together:
-- the math B.S. and the topology / manifolds independent studies (completed)
+It ties together:
+- the math degree and the topology / manifolds study
 - the TDA independent study (Spring 2027, persistent homology)
 - the manifold question in SimLBR (Jacobs)
 - persistent homology in VHS and Persistence-guided (Ju)
 - the ICT geometry work (Gaussian splats onto meshes)
 
-Put that thread in the first paragraph and organize the rest around it. Without it, the
-Jacobs and Ju halves read like two unrelated applications stapled together.
+It's also the argument for applying to *both* advisors: Jacobs and Ju are in different
+areas, and this thread is what connects them.
 
 ---
 
 ## Paragraph 1: Opening (Minecraft). NOT REVISED
 
-- Cut or shrink it heavily. Committees see many "I was ten and…" openings, and it says
-  nothing about research.
-- Use the ~100 words for the research thread above.
-- Move the math B.S. and topology studies up here. They're your strongest asset and are
-  currently buried.
+- [ ] Cut the Minecraft story to one sentence at most (it's ~120 words now and says
+      nothing about research), or drop it.
+- [ ] Use the space for the research thread above and what you want to work on.
+- [ ] **Mention the math degree.** It isn't anywhere in the statement now (it was lost with
+      the old Ju paragraph). If it's a second degree or a double major, say so; that also
+      explains the timeline (sophomore in 2022, independent studies in 2027).
+- [ ] "These experiences put me on the computer science path, building prototypes, and
+      investigating different sub-fields": the list isn't parallel.
+- [ ] Vague phrases: "many years of drilling down into the details", "potential broader
+      applications in society".
+- [ ] "computer vision and graphics" doesn't match the lab paragraphs. Replace it with the thread.
 
-## Paragraph 2: Experience (Hunter, Missouri S&T Center for Intelligent Infrastructure, REU). NOT REVISED
+## Paragraph 2: Experience (Hunter, Missouri S&T Center for Intelligent Infrastructure, REU). LIGHTLY EDITED
 
-To do:
-- [ ] **"Telemore to Telemore" → "Telomere-to-Telomere (T2T)".** This is serious: it's the
-      name of a landmark genome dataset.
-- [ ] "Futhermore" → "Furthermore"; "based off" → "based on"
-- [ ] "sophomore year during 2022" → "in 2022, during my sophomore year"
-- [ ] For each role, give the question, what *you* did, the result (numbers if possible),
-      and what you learned. Right now:
-  - The Missouri S&T Center for Intelligent Infrastructure: "fully-featured prototype"
-    with no outcome. Was it used, and how accurate was it?
-  - REU: "trained a basic … model" with no metrics. Quantify it or drop "basic".
-- [ ] Drop "I read *Attention is All You Need*" and the YOLO review / Caduceus citations.
-      Reading famous papers isn't an accomplishment, and those citations read as padding.
-      Keep citations for the faculty papers.
-- [ ] The timeline raises a question: sophomore in 2022, math B.S. coursework in 2027. If
-      it's a second degree or double major, say so in half a sentence.
+Done: "Futhermore" removed; "annotating" → "annotation".
 
-## Paragraph 3: ICT internship. NOT REVISED
+Errors:
+- [ ] **"Telemore to Telemore" → "Telomere-to-Telomere (T2T)".** The most damaging error left.
+- [ ] "based off" → "based on"
+- [ ] "half of my sophomore year during 2022" → "in 2022, during my sophomore year"
+- [ ] "a pipeline to prepare images for annotation still used today" reads as if the
+      annotation is still used → "a pipeline, still in use today, that prepares images for annotation"
 
-Your strongest technical paragraph, but:
-- [ ] **The speedup is misattributed.** ~1000 splats/s × 7M splats ≈ 2 hours, against
-      < 5 s: a >1000× speedup. That isn't "C# was too slow". It's almost certainly the
-      acceleration structure (parry3d uses a BVH) plus rayon parallelism, compared with
-      what was likely brute force. Say what actually made it fast; it's more impressive,
-      and Ju (geometry processing) will notice.
+Substance (the paragraph is a résumé in prose; the CV already lists these roles):
+- [ ] For each role, give the question, what *you* did, the result, and what it taught you
+      or how it led to the next role.
+  - Center for Intelligent Infrastructure: "a fully-featured, label-propagating prototype"
+    with no outcome. Did it work, how accurate was it, was it used? "they were using
+    outdated MATLAB code": who is "they"?
+  - REU: "gain basic knowledge" and "trained a basic … model" undersell you twice. Give a
+    result or drop "basic".
+- [ ] Cut "I read *Attention is All You Need*" and the Caduceus citation (padding).
+- [ ] Consider cutting the YOLO review citation too. Keep citations for the faculty papers.
+- [ ] The opening sentence ("My professional experiences include machine learning with
+      relevant applications to…") is filler. Start with the first role.
+
+## Paragraph 3: ICT internship. LIGHTLY EDITED
+
+Done: "I am prepared to pursue a PhD" → "I feel confident in my ability to pursue
+PhD-level research" (but see the last item).
+
+- [ ] **The speedup is credited to the wrong cause.** ~1000 splats/s × 7M splats ≈ 2 hours,
+      against < 5 s: a >1000× speedup. That isn't "C# was too slow". It's almost certainly
+      parry3d's acceleration structure (a BVH) plus rayon parallelism, compared with what
+      was likely brute force. Say what actually made it fast; Ju will notice.
+- [ ] "With these experiences under my belt, my most recent research experience…": as
+      written, "my research experience" has the experiences under its belt, and the phrase
+      is a cliché. Start with the internship.
 - [ ] "points in ℝ³ with metadata" undersells splats. They're anisotropic Gaussians, and
       you presumably mapped their centers. Say so.
+- [ ] Say *why* the mapping mattered (e.g. assigning each splat to a face so splats share
+      the mesh's collision or physics response). "Giving Gaussian splats physics properties
+      in conjunction with an underlying mesh" is vague.
 - [ ] "our approach": make clear what was *yours*.
-- [ ] Cut "With a proper geometrical, artificial intelligence, and geospatial background,
-      I am prepared to pursue a PhD." It overclaims, especially "geospatial".
-- [ ] "presented at an Office of Naval Research meeting": say by whom, if it helps.
+- [ ] "I was gratified to learn that my summer work was presented…": say by whom.
+- [ ] **Last sentence:** "a proper geometrical, artificial intelligence, and geospatial
+      background" is a self-assessment and overclaims ("geospatial" especially). It's also
+      where the statement moves into the lab paragraphs, so use it as a transition: what
+      the ICT work showed you about real, messy geometric data.
 
-## Paragraph 4: Jacobs (TTE + SimLBR). ORIGINAL DRAFT, NEXT TO REWRITE
+## Paragraph 4: Jacobs (TTE + SimLBR). DONE
 
-Problems in the current text (details in `critique.md` and `papers.md`):
-- [ ] The TTE summary leaves out the global semantic tokens, half the contribution.
-- [ ] `a_loc` is used without being defined. It's the softmax over semantic tokens
-      (TTE Eq. 3), so "an addition to a_loc" breaks the distribution. **Cut the proposal.**
-- [ ] `\mathbf{g(t)}`: don't bold function names. Moot once the proposal is cut.
-- [ ] The timestamp "hitch" is raised and dropped, so it reads as a dead end. Cut it, or
-      keep only "I read through the TTE code to see how X works", and only if true.
-- [ ] "SatClip" → "SatCLIP". "TTE" is used before it's defined.
-- [ ] "after seeing the word 'manifold' printed": sounds like your interest came from a keyword. Cut.
-- [ ] "I see the two sides of the argument. Train for real … or fake …": wrong framing.
-      Manifold Mixup is a general regularizer, not a fake-detection method, and SimLBR
-      argues one side.
-- [ ] "Manifold Mixup … was harder to follow than SimLBR's": admitting difficulty isn't
-      an insight. Cut.
-- [ ] "not explicitly for detecting image classification" doesn't parse.
-- [ ] "smooth manifold problem mentioned at the end of section 5.5": it's in the
-      **middle** of Sec. 5.5 (the DINOv2 paragraph). Point to the DINOv2 result instead.
+Rewritten from scratch using the four steps. The content is accurate: TTE's partitions and
+tokens, each loss helping different tasks (Sec. 4.2 ablations), lexicase avoiding
+aggregation, SimLBR's DINOv2/DINOv3 result (Table 5) and the authors' manifold hypothesis.
+You've decided to keep it, even though it's a little choppy.
 
-**Suggested shape for the rewrite** (use your own words, and only what's true):
+Optional polish (from the last review, not applied):
+- [ ] "Next, *SimLBR*…" reads like a list. Consider "In *SimLBR*…".
+- [ ] Define "LBR" when you first write "Latent Blending Regularization".
+- [ ] "The authors suspect the geometrically smooth manifold condition is not met" →
+      "The authors suspect that weaker embeddings lack the smooth manifold structure that
+      blending assumes."
+- [ ] "motivates me to want to understand" → "makes me want to understand" or "motivates
+      me to understand".
+- [ ] "Spherical Voronoi partitions … which concentrate": add a comma before "which".
 
-> *Tessellating the Earth* replaces fixed spherical bases with Voronoi sites that move
-> during training, and I was struck that they gather along coastlines without being told
-> to. The paper names time as an open direction, and one of its learned tokens represents
-> snow cover, something that changes with the seasons. That made me curious how a location
-> encoder should represent places that change. In *SimLBR*, I noticed that latent blending
-> worked with DINOv3 but not DINOv2, and the authors suspect the shape of the embedding
-> space. I'd like to understand that kind of question, and it's where my manifolds
-> coursework and my ML experience meet.
+Not for the statement, but useful if Jacobs asks: TTE fixes λ_recon = 100 and
+λ_align = 0.1 (Eq. 8) and never sweeps them; the ablations only remove whole losses. In
+appendix Table 1, coordinate conditioning gains on EcoRegion (+2.5) and California
+Housing (+0.112) but loses on Biome (−6.1), so the averaged score hides a trade-off.
 
-Supporting facts: coastline migration (TTE Fig. 1, Sec. 4), snow & ice token (TTE
-Fig. 3a), time as future work (TTE Sec. 5), DINOv2 vs DINOv3 (SimLBR Table 5, Sec. 5.5).
+## Paragraph 5: Ju (VHS + Persistence-guided). DONE
 
-## Paragraph 5: Ju (VHS, Persistence-guided to come). REWRITTEN, NEARLY DONE
+Accurate and follows the four steps. Done:
+- [x] Named Dr. Ju in the opening sentence
+- [x] Spelling, "two-parameter persistence", pseudo-void grammar, "Spring 2027", lowercase
+      "topology", repeated "before skeletonization"
+- [x] Added Rong & Ju (they replace the core and neighborhood with a user-specified number
+      of components, handles and voids; their paper cites VHS by name as needing them)
+- [x] Split topology (official) from manifolds (informal, now in the Jacobs paragraph)
+- [x] Deleted the old commented-out Ju paragraph
 
-The current text (third version) is accurate. Remaining fixes:
-- [ ] "computationaly" → "computationally"
-- [ ] "two-dimension persistence for thresholds and radius values" →
-      "two-parameter (or two-dimensional) persistence over intensity threshold and radius"
-- [ ] "pseudo-voids, a void that appears…" has a singular/plural mismatch. Use
-      "pseudo-voids, cavities that only become voids when the shape is thickened,"
-- [ ] "in Spring of 2027" → "in Spring 2027"
-- [ ] "independent studies in Topology and Manifolds": lowercase unless they're formal
-      course titles. Add "smooth" only if that's what it was.
-- [ ] Consider leading with the paper instead of "I am also inspired by the work in Dr. Ju's lab."
-- [ ] **Add the Persistence-guided part** (you plan to write this next). Keep it at the
-      same level: what it does, one detail, one connection.
-  - What it does: lets the user prescribe exactly how many components, handles and voids
-    a shape keeps, using persistence to decide which features to remove by cutting or
-    filling (abstract, Sec. 4).
-  - **Easy, accurate link to VHS:** both papers name the geometric quality of the repairs
-    as a limitation. VHS Sec. 6: repairs "might not be the most geometrically appealing".
-    Rong & Ju Sec. 8: cuts and fills "often have a non-smooth appearance".
-  - Keep the last sentence ("I want to learn how topological tools can make real, noisy
-    scans usable") as the closer.
-- [ ] Delete the commented-out old Ju paragraph from the `.tex`.
+Optional polish (you chose to keep it simple, which is fine):
+- [ ] "Rong and Ju removed VHS's core and neighborhood" could read as if they edited VHS.
+      Alternative: "replace the core and neighborhood that VHS requires with…".
+- [ ] "pseudo-voids seem to sit in that gap" is a little vague. Alternative: "…which appear
+      along the radius direction, seem to be one reason a separate step is needed."
+- [ ] The shared limitation was left out by choice (VHS Sec. 6: "might not be the most
+      geometrically appealing"; Rong & Ju Sec. 8: "often have a non-smooth appearance").
+      It's available if the closing needs a specific Ju research direction.
 
-## Paragraph 6: Closing. NOT REVISED
+## Paragraph 6: Closing. LIGHTLY EDITED
 
-- [ ] Generic phrases to replace: "vibrant program", "cutting edge", "countless courses",
-      "international prominence", "convergence between my goals and the strengths".
-- [ ] Replace with one specific sentence per advisor about what you'd work on.
-- [ ] Verify the course names (Computational Geometry, Computer Vision, Large Language
-      Models) against WashU's actual catalog, or cut the list.
-- [ ] "research at a university or running my own company" reads as undecided. Pick one,
-      or say why the PhD serves both.
-- [ ] Drop "Sincerely, Rowan". A statement of purpose isn't a letter.
+Done: "Sincerely, Rowan" removed; "applying to Washington University" added.
+
+- [ ] Generic phrases to replace: "vibrant program", "cutting edge research", "countless
+      courses", "exceptional research tradition and international prominence",
+      "convergence between my goals and the strengths".
+- [ ] "As I browsed the web pages of the CS department" sounds casual. You read their
+      papers, so you don't need to mention browsing.
+- [ ] Replace with one specific sentence per advisor about what you'd work on (the
+      material is in the lab paragraphs), plus one sentence on why the pairing makes sense
+      (the geometry/topology thread).
+- [x] Course names verified by you (Computational Geometry, Computer Vision, Large Language
+      Models are real WashU course names).
+- [ ] Optional: "Large Language Models" doesn't connect to anything else in the statement.
+      Keep it only if you can say why it fits.
+- [ ] "research at a university or running my own company" reads as undecided. **Decision:
+      bridge them, don't pick one.** You told Dr. Jacobs on a call this summer that you
+      want to run your own company, and you also want to do research. Present it as one
+      goal: a company built on research, with the PhD as where you learn to do that research.
+      Strongest version: tie the company to the geometry/topology thread (e.g. making real,
+      noisy scans usable), if that's the kind of company you mean. Avoid wording that makes
+      the PhD sound like a stepping stone ("after I complete my studies…").
+- [ ] **Mention the call with Dr. Jacobs** (summer 2026), plus something specific you
+      discussed. It's concrete and consistent with what he already knows about your goals.
 
 ## Formatting
 
-- [ ] Check whether WashU wants citations or a references page in the SoP. It's unusual
-      and takes up a page.
-- [ ] Remove the PointNet, YOLO, Attention and Caduceus citations if those sentences go.
-      biblatex only prints cited entries, so nothing else needs to change.
+- [ ] Check whether WashU wants citations in the SoP and whether it has a page limit. A full
+      references page is unusual.
+- [ ] If you cut the Attention, Caduceus and YOLO sentences, their entries disappear from
+      the bibliography automatically (biblatex only prints cited entries).

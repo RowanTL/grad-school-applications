@@ -94,7 +94,21 @@ smoothness.
   **a_loc = softmax((W_loc f(x) + b_loc) / T_loc)** (Eq. 3), a *probability distribution
   over tokens*. z_loc = Σ a_loc,r · r_r. The image path uses a fixed T_img = 0.05, giving
   nearly one-hot attention. The final embedding is LayerNorm((1−α)·W f(x) + α·z_loc), α = 0.5.
-- **Losses:** contrastive + 100·reconstruction + 0.1·KL alignment (Eq. 5–8).
+- **Losses:** L = L_con + λ_recon·L_recon + λ_align·L_align (Eq. 8), with λ_recon = 100 and
+  λ_align = 0.1. The paper's reason: "The high reconstruction weight ensures strong semantic
+  association, while the lower alignment weight allows location attention to deviate when
+  geographically appropriate." **The weights are never swept**; the ablations only remove
+  whole losses.
+- **Ablations (Sec. 4.2, Fig. 6):** fixed sites is the largest drop (−12.9% cls, −0.125 reg),
+  so site migration is critical. w/o tokens: −3.7% cls. "Removing individual losses produces
+  smaller drops." w/o L_align hurts classification more than regression; w/o L_recon is the
+  smallest drop overall, mainly EcoRegion (−1.7) and Housing (−0.033). So **each loss helps
+  different tasks**. Sites saturate at 4,096; tokens peak at R = 64.
+- **Appendix Table 1:** coordinate conditioning improves EcoRegion (+2.5) and California
+  Housing (+0.112) but hurts Biome (−6.1), Country (−3.8) and Elevation (−0.172); the
+  classification average falls from 80.0 to 77.2. The average hides a variant that's better
+  on two tasks (the lexicase point; see `technical-qa.md` Q6). Initializing sites from
+  SatCLIP or RANGE clusters makes almost no difference. 3D (off-sphere) sites are slightly worse.
 - **Image encoder:** MoCo-pretrained **ViT-L/16, frozen**, pretrained on SSL4EO-S12
   (ref. 47, described as "multi-temporal"). Trained on Sentinel-2 using the SatCLIP protocol.
 - **Results (Table 1):** best average classification (80.0) and regression R² (0.777)
@@ -154,8 +168,11 @@ smoothness.
   **weighted independent set on a bipartite graph**, solved by graph-cut in polynomial
   time (the earlier formulation, Node-Weighted Steiner Tree in Zeng et al. 2020, is
   NP-hard); and an iterative framework.
-- **Versus core/neighborhood methods (Sec. 2.1, 7):** those "place the burden on the user
-  to find a suitable pair of core and neighborhood".
+- **Versus core/neighborhood methods (Sec. 1, 2.1, 7):** those "place the burden on the user
+  to find a suitable pair of core and neighborhood". **VHS is cited by name** here: the
+  introduction lists "[Chambers et al. 2025; Zeng et al. 2020]" among methods that are
+  "cumbersome to control" because they require the user to "provide additional shapes".
+  This is why the statement can safely say Rong & Ju replace VHS's core and neighborhood.
 - **Results:** 100% success on 1500+ target topologies (Enzyme, Root) and on 310 noisy
   Thingi10K shapes. Usually a single iteration.
 - **Runtime (Table 1):** dominated by Step 2, and within it by PHAT. Root: 34.9M cells,

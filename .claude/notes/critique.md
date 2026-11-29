@@ -4,6 +4,11 @@ You asked for honest criticism ("don't go easy") before an admissions reader at 
 school sees it. This file keeps the substance of that critique, ordered by how much each
 problem costs you. Paragraph status and to-dos are in `statement-status.md`.
 
+**Update (second session, 2026-11-28):** the technical errors in both lab paragraphs are
+resolved; the Jacobs and Ju paragraphs were rewritten and are done. Sections 2–3 below are
+marked with what's fixed and what's still open. Section 5 records the new problems found in
+the second-session review of the rest of the statement.
+
 ## Top-line verdict
 
 The draft reads as a list of things you've done and read, not a statement of what research
@@ -53,7 +58,10 @@ you found an open question in SimLBR, and you have real geometry engineering beh
   threshold and radius would be ideal "but such an approach is not computationally
   feasible". Pseudo-voids live along the radius direction.
 
-### Jacobs paragraph (still the original; rewrite pending)
+### Jacobs paragraph, original version (since rewritten from scratch)
+
+The original is commented out in the `.tex`. None of these problems are in the new version.
+
 
 - **"I see the two sides of the argument."** Manifold Mixup isn't on either side of the
   fake-detection argument. It's a general regularizer for classification.
@@ -67,7 +75,19 @@ you found an open question in SimLBR, and you have real geometry engineering beh
   TTE's image encoder was pretrained on SSL4EO-S12, TTE ref. 47, a *multi-temporal*
   Sentinel-2 dataset, and Sentinel-2 acquisition dates are usually in product metadata.)
 
-### Experience and ICT paragraphs
+### Jacobs paragraph, drafts of the rewrite (since fixed)
+
+- "Dr. Jacob's" → "Dr. Jacobs'"; "Tessellating The Earth" → "the"; the TTE citation was missing.
+- The capacity claim credited the global semantic tokens; it's the **learnable Voronoi
+  sites** that concentrate capacity (they migrate; spherical harmonics don't).
+- "its ablations show they significantly attribute to the total": the paper says removing
+  individual losses gives *smaller* drops. The accurate claim is that each loss helps
+  different tasks.
+- The first lexicase framing ("losses combined into one sum, like lexicase") was
+  backwards: lexicase exists to *avoid* aggregating objectives. Now framed as a contrast.
+- "Having rewritten PushGP…, lexicase selection avoids…" was a dangling modifier (fixed).
+
+### Experience and ICT paragraphs (STILL OPEN)
 
 - **"Telemore to Telemore" → Telomere-to-Telomere (T2T).**
 - **ICT speedup misattributed.** See `statement-status.md`, paragraph 3.
@@ -75,26 +95,48 @@ you found an open question in SimLBR, and you have real geometry engineering beh
 
 ## 2. Structure and argument
 
-- No research identity. Use the unifying thread (geometry/topology of shapes and of
-  learned representations).
-- The best asset (topology / manifolds study, math B.S.) is buried at the end of the Ju
-  paragraph. Move it to the opening.
-- The Minecraft opening wastes ~100 words.
-- The experience paragraph is a résumé in prose. Give question, contribution, result and lesson.
-- "With a proper geometrical, AI, and geospatial background…" is an unearned overclaim.
-- The closing paragraph is generic and could be pasted into any application.
-- "Sincerely" doesn't belong in a statement of purpose.
+- [ ] No research identity. Use the unifying thread (geometry/topology of shapes and of
+      learned representations). The opening still says "computer vision and graphics".
+- [ ] The best asset (math degree, topology / manifolds study) isn't in the opening. The
+      math degree is now **missing from the statement entirely**.
+- [ ] The Minecraft opening wastes ~100 words.
+- [ ] The experience paragraph is a résumé in prose. Give question, contribution, result and lesson.
+- [ ] "With a proper geometrical, AI, and geospatial background…" is an unearned overclaim
+      (reworded to "I feel confident…", but the claim is the same).
+- [ ] The closing paragraph is generic and could be pasted into any application.
+- [x] "Sincerely" doesn't belong in a statement of purpose (removed).
 
 ## 3. Line-level fixes (original draft)
 
-- Futhermore → Furthermore; based off → based on; SatClip → SatCLIP
-- "train a model similar to PointNet to fill gaps in" (awkward; moot now)
-- "Rong's paper" → "Rong and Ju's paper". Ju is the reader.
-- "This implementation is partially complete upon viewing the C++ code" → "In the C++ code, I found that…"
-- TTE is used before it's defined.
+- [x] Futhermore → Furthermore (sentence reworded); SatClip → SatCLIP (moot, sentence cut)
+- [ ] based off → based on
+- [x] "train a model similar to PointNet to fill gaps in" (moot, removed)
+- [x] "Rong's paper" → "Rong and Ju" (fixed)
+- [x] "This implementation is partially complete upon viewing the C++ code" (moot, removed)
+- [x] TTE is used before it's defined (now defined)
 
 ## 4. Verify before submitting
 
 - Whether WashU wants citations or a references page in the SoP.
 - WashU course names.
 - Any idea you include: could you defend it for 20 minutes with the paper's author?
+- Never describe the informal manifolds study as an independent study (it isn't on the transcript).
+
+## 5. Second-session review of the rest of the statement
+
+New problems found after the lab paragraphs were finished (to-dos are in `statement-status.md`):
+
+- **Opening:** the list "building prototypes, and investigating different sub-fields" isn't
+  parallel; "many years of drilling down into the details" and "potential broader
+  applications in society" are vague.
+- **Experience:** "a pipeline to prepare images for annotation still used today" reads as if
+  the annotation is what's still used. "They were using outdated MATLAB code": who is
+  "they"? "basic" appears twice (knowledge, model) and undersells you. The opening sentence
+  is filler.
+- **ICT:** "With these experiences under my belt, my most recent research experience…" is a
+  cliché, and grammatically it's the research experience that has the experiences. The
+  purpose of mapping splats to faces isn't stated. "Presented at an ONR meeting": say by whom.
+  The last sentence should be a transition into the lab paragraphs, not a self-assessment.
+- **Closing:** "As I browsed the web pages" sounds casual. "Large Language Models" doesn't fit
+  the rest of the statement. Replace the generic praise with one specific sentence per
+  advisor, plus why the pairing makes sense (the geometry/topology thread connects them).
