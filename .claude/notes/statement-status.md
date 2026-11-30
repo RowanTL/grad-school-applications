@@ -1,7 +1,25 @@
 # Statement Status and To-Do
 
-The state of each paragraph in `washu/personal_statement.tex`. Last updated 2026-11-28
-(second session: the Jacobs and Ju paragraphs are written; the rest was critiqued again).
+## UIUC (current): `uiuc/personal_statement.tex`
+
+Started 2026-11-30 from the submitted WashU statement, minus the Jacobs and Ju paragraphs.
+
+| Paragraph | Status | Next step |
+|---|---|---|
+| 1. Opening | Final WashU text | Check it still fits the UIUC faculty you pick. |
+| 2. Experience | Final WashU text | Open critiques in the WashU record below (para. 2) still apply. |
+| 3. ICT | Final WashU text | **Replace "Washington University is my top choice."** Open critiques below still apply. |
+| Lab paragraphs | Missing | Pick UIUC faculty and papers; write one per advisor with the four steps (README). |
+| Closing | **Still WashU** | Rewrite for UIUC: named advisors, real UIUC course names, the geometry/topology thread. |
+| Formatting | Unchecked | UIUC length limit, citations, references page, required prompts. |
+
+---
+
+# WashU record (submitted)
+
+The state of each paragraph in `washu/personal_statement.tex` as of 2026-11-28 (second
+session). The application was submitted afterwards; some items below were fixed in the
+final version and are not re-checked here.
 
 ## What's left, at a glance
 
