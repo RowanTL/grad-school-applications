@@ -11,7 +11,7 @@ paper). Both lab paragraphs were finished on 2026-11-30.
 | 1. Opening | Final WashU text | Check it still fits Wang + Lazebnik. It says "geometrical and topological aspects of computer vision and graphics"; ROVIS (video tracking) isn't geometric/topological, so the thread may need to widen. |
 | 2. Experience | Final WashU text | Open critiques in the WashU record below (para. 2) still apply. The CII sentence here says "outdated MATLAB code"; the C++ fixes were in that code (keep consistent with the Lazebnik paragraph). |
 | 3. ICT | Final WashU text, UIUC ending | Ending now reads "the University of Illinois Urbana-Champaign is a perfect fit." Other open critiques below still apply. |
-| 4. Wang (ORG) | **Done** | Accurate. Optional: delete the LaTeX comment on line 29 about the ORG name. |
+| 4. Wang (ORG) | **Revised 2026-12-01** | An admissions reader said the ICT alignment wasn't tied closely enough to Wang's work. Revised to: independently generated splats/mesh → per-axis search vs ORG's single global scale → collapse → ground-plane priors. Accurate against Sec. 3.3 / Supp. A. Optional: delete the LaTeX comment on line 29 about the ORG name. |
 | 5. Lazebnik (ROVIS) | **Done** | Accurate. Imperfect phrasing kept on purpose. Optional typo-level only: "extends Mask2Former" → "extends the Mask2Former"; "only cover" → "only covered". |
 | 6. Closing | **Still WashU** | **Next task.** Rewrite for UIUC: name Wang and Lazebnik, real UIUC course names (Rowan's own comment: "need to find classes I would be interested in"), one sentence on why this pairing makes sense, and the company + research goal (see WashU record, para. 6). |
 | Formatting | Unchecked | UIUC length limit, citations, references page, required prompts. |
@@ -27,12 +27,21 @@ accuracy against the papers first.
 - ORG fixes the ground at Z = 1 in a camera-centered, gravity-aligned frame. Reconstructions
   are scale-invariant / scale-ambiguous (Sec. 3.3; Supp. A). The ground fixes orientation and
   contact, not metric scale.
-- ICT link: Polycam splats and a COLMAP mesh, each with its own scale and orientation
-  (7 unknowns; 4 if gravity and the ground were known in both). Don't claim ORG would have
-  solved it (single-image, object-level vs multi-view, scene-level).
+- ICT link: Polycam splats and a COLMAP mesh, each with its own scale and orientation.
+  The true relation is a similarity transform: **7 unknowns** (3 rotation, 3 translation,
+  1 scale). Don't claim ORG would have solved it (single-image, object-level vs multi-view,
+  scene-level).
+- **The search actually solved for 9 unknowns** (confirmed by Rowan 2026-12-01): a separate
+  scale for x, y and z. That's an anisotropic scale, with 2 degrees of freedom the true answer
+  never needs.
 - Why the evolutionary search failed: the fitness rewarded pulling faces toward the splat
-  cloud's center, so the mesh collapsed. The "hot dog" (thin) shape suggests **per-axis**
-  scale; a uniform scale would give a small copy, not a thin one. **Confirm before an interview.**
+  cloud's center. With per-axis scale the search could squash two axes and keep the third,
+  so the mesh went thin ("hot dog"). A single scale could only have made a small copy.
+- If asked "what would you do differently": use one scale first (9 → 7). Known gravity and
+  ground in both would then remove 2 rotations and the vertical translation: 7 → 4 (yaw, two
+  ground-plane translations, scale), or 9 → 6 if the per-axis scale were kept.
+- ORG's own scale handling, if probed: the output is defined only up to one scalar (ground
+  at Z = 1). For evaluation, Supp. A calibrates with "a linear scaling following LeReS".
 
 **Lazebnik / ROVIS (CII label propagation):**
 - ROVIS is video *instance segmentation*, not label propagation. The link is carrying object
@@ -100,16 +109,18 @@ final version and are not re-checked here.
   - **Failed attempt:** Polycam made the Gaussian splats; COLMAP was used to make a mesh of
     the same scene. Two independent reconstructions, so they differed by an unknown
     similarity transform (rotation, translation, scale: 7 unknowns). You tried an
-    evolutionary algorithm over candidate rotations and scales; the best results made the
-    mesh look very thin ("like a hot dog").
+    evolutionary algorithm over candidate rotations, translations and **per-axis** scales
+    (9 unknowns, confirmed 2026-12-01); the best results made the mesh look very thin
+    ("like a hot dog").
   - **What worked:** Bentley iTwin Capture produced splats and a mesh that were already
     aligned. The 7M-splat / 350K-face mapping in the ICT paragraph used that data.
   - If both appear in a statement, make clear which data each part used.
-  - **Still unknown (find out before writing about why it failed):** was the scale
-    uniform or per-axis? What exactly did the fitness measure (mesh→splat only, or both
-    directions)? Candidate causes: per-axis scale or one-sided fitness letting the mesh
-    collapse, a mirror flip between Unity importers (unreachable by rotations, since O(3)
-    has two components), or a poor COLMAP mesh.
+  - **Cause of the collapse (settled 2026-12-01):** per-axis scale plus a fitness that
+    rewarded pulling faces toward the splat cloud's center. This is what the UIUC Wang
+    paragraph now says.
+  - **Still unknown, minor:** did the fitness measure mesh→splat only, or both directions?
+    Other possible contributors: a mirror flip between Unity importers (unreachable by
+    rotations, since O(3) has two components) or a poor COLMAP mesh.
 - **Career goal:** you want to run your own company *and* do research. You told Dr. Jacobs
   about the company on a call in summer 2026, so the statement must stay consistent with that.
 

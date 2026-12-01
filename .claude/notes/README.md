@@ -1,6 +1,7 @@
 # Notes: PhD Statements of Purpose
 
-Sessions: 2026-11-28 (two sessions, WashU), 2026-11-30 (UIUC: Wang and Lazebnik paragraphs written). Notes from
+Sessions: 2026-11-28 (two sessions, WashU), 2026-11-30 (UIUC: Wang and Lazebnik paragraphs written),
+2026-12-01 (UIUC: Wang paragraph revised after admissions feedback; ICT search was 9 unknowns). Notes from
 working sessions with Claude on PhD statements of purpose and the faculty papers in `papers/`.
 
 - **WashU: submitted** (final version committed in `1cbef12`, `washu/personal_statement.tex`).
@@ -24,7 +25,10 @@ working sessions with Claude on PhD statements of purpose and the faculty papers
 
 - **Advisors targeted:** Dr. Yu-Xiong Wang (*Floating No More* / ORG, `man2025floatingnomore`)
   and Dr. Svetlana Lazebnik (ROVIS, `zhan2022rovis`). **Both lab paragraphs are done**
-  (2026-11-30). Paper notes are in `papers.md`; interview prep is in `statement-status.md`.
+  (2026-11-30). On 2026-12-01 the Wang paragraph was revised after an admissions reader said
+  the ICT alignment wasn't tied closely enough to Wang's work. It now contrasts the per-axis
+  scale search with ORG's single global scale. Paper notes are in `papers.md`; interview prep
+  is in `statement-status.md`.
 - **Next task: the closing paragraph**, which is still the WashU one (Jacobs, Ju, WashU courses).
   It needs UIUC course names (Rowan hasn't picked them yet) and both advisors by name.
 - The opening says "geometrical and topological aspects of computer vision and graphics".
