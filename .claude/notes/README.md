@@ -1,6 +1,6 @@
 # Notes: PhD Statements of Purpose
 
-Sessions: 2026-11-28 (two sessions, WashU), 2026-11-30 (switched to UIUC). Notes from
+Sessions: 2026-11-28 (two sessions, WashU), 2026-11-30 (UIUC: Wang and Lazebnik paragraphs written). Notes from
 working sessions with Claude on PhD statements of purpose and the faculty papers in `papers/`.
 
 - **WashU: submitted** (final version committed in `1cbef12`, `washu/personal_statement.tex`).
@@ -22,16 +22,20 @@ working sessions with Claude on PhD statements of purpose and the faculty papers
 
 ### UIUC (current)
 
-- `uiuc/personal_statement.tex` is a copy of the submitted WashU statement with the two
-  lab paragraphs (Jacobs, Ju) removed. The opening, experience and ICT paragraphs are the
-  final WashU versions.
-- **Still says WashU in two places:** the end of the ICT paragraph ("Washington University
-  is my top choice") and the whole closing paragraph (Dr. Jacobs, Dr. Ju, WashU course
-  names). Both need replacing before submission.
-- **Not chosen yet:** UIUC faculty and papers. Once picked, write one lab paragraph per
-  advisor using the four steps below, and add their papers to `papers/` and `papers.md`.
+- **Advisors targeted:** Dr. Yu-Xiong Wang (*Floating No More* / ORG, `man2025floatingnomore`)
+  and Dr. Svetlana Lazebnik (ROVIS, `zhan2022rovis`). **Both lab paragraphs are done**
+  (2026-11-30). Paper notes are in `papers.md`; interview prep is in `statement-status.md`.
+- **Next task: the closing paragraph**, which is still the WashU one (Jacobs, Ju, WashU courses).
+  It needs UIUC course names (Rowan hasn't picked them yet) and both advisors by name.
+- The opening says "geometrical and topological aspects of computer vision and graphics".
+  Check that it still covers the Lazebnik (video tracking) paragraph.
+- The opening, experience and ICT paragraphs are otherwise the final WashU text. The ICT
+  ending now names UIUC.
 - `uiuc/references.bib` still holds the WashU entries (TTE, SimLBR, VHS, Rong & Ju, etc.).
-  They won't print unless cited, so they're harmless, but can be pruned.
+  They won't print unless cited, so they're harmless, but can be pruned. The ROVIS entry is
+  arXiv-only (2022). Check whether it was published later.
+- Rowan keeps some imperfect phrasing on purpose so it sounds human. Review for accuracy
+  first, and don't re-flag kept style.
 - Check UIUC's own requirements: length limit, whether citations and a references page are
   expected, and any prompts the Academic Statement must answer.
 
@@ -48,6 +52,9 @@ working sessions with Claude on PhD statements of purpose and the faculty papers
 
 - The manifolds study is informal (a professor and one classmate) and must never be called
   an independent study. Topology (done) and TDA (Spring 2027) are official independent studies.
+- ICT: SuGaR was tried and abandoned (compute limits). The failed alignment was Polycam
+  splats vs a COLMAP mesh; the final mapping used aligned Bentley iTwin Capture outputs.
+  Details in `statement-status.md`.
 - Career goal: run your own company *and* do research. Dr. Jacobs heard about the company
   on a call in summer 2026; keep other statements consistent with that.
 
@@ -63,16 +70,19 @@ was to write 3–5 sentences per lab:
 
 Rule: **only include what you could discuss for 5+ minutes in an interview with the
 paper's author.** (For WashU: Jacobs co-wrote SimLBR and TTE; Ju co-wrote VHS and
-Persistence-guided.) The same rule applies to the UIUC faculty.
+Persistence-guided. For UIUC: Wang is the last author on ORG with Liang-Yan Gui; Lazebnik
+is the last author on ROVIS.) A good way to rely less on Claude: draft, check against the four
+steps yourself, then ask Claude only for an accuracy check against the paper.
 
 ## Picking up on another machine
 
 - The repo is in Syncthing (`~/syncthing/Sync/Documents/labs/grad-school-applications`)
-  and in git. `uiuc/` is not committed yet; later edits to the notes and the statements
-  need a new commit (or Syncthing) to reach the other machine.
+  and in git. `uiuc/` was first committed in `f5f0838`. The 2026-11-30 evening edits (both
+  lab paragraphs, these notes) are uncommitted, so commit or let Syncthing carry them to the
+  other machine.
 - Build: `nix develop`, then `latexmk -pdf uiuc/personal_statement.tex`. The flake gives
   you texliveFull, biber and texlab.
 - Reading PDFs as text: `nix shell nixpkgs#poppler-utils -c pdftotext -layout papers/X.pdf out.txt`.
   pdftotext isn't installed globally. Claude's PDF reader also needs poppler for rendering.
 - To resume with Claude, say: "Read `.claude/notes/` and continue with the UIUC statement"
-  (or name the paragraph or faculty member you're on).
+  (or name the paragraph or faculty member you're on). Next up: the UIUC closing paragraph.

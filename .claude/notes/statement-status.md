@@ -3,15 +3,56 @@
 ## UIUC (current): `uiuc/personal_statement.tex`
 
 Started 2026-11-30 from the submitted WashU statement, minus the Jacobs and Ju paragraphs.
+Advisors targeted: **Dr. Yu-Xiong Wang** (ORG paper) and **Dr. Svetlana Lazebnik** (ROVIS
+paper). Both lab paragraphs were finished on 2026-11-30.
 
 | Paragraph | Status | Next step |
 |---|---|---|
-| 1. Opening | Final WashU text | Check it still fits the UIUC faculty you pick. |
-| 2. Experience | Final WashU text | Open critiques in the WashU record below (para. 2) still apply. |
-| 3. ICT | Final WashU text | **Replace "Washington University is my top choice."** Open critiques below still apply. |
-| Lab paragraphs | Missing | Pick UIUC faculty and papers; write one per advisor with the four steps (README). |
-| Closing | **Still WashU** | Rewrite for UIUC: named advisors, real UIUC course names, the geometry/topology thread. |
+| 1. Opening | Final WashU text | Check it still fits Wang + Lazebnik. It says "geometrical and topological aspects of computer vision and graphics"; ROVIS (video tracking) isn't geometric/topological, so the thread may need to widen. |
+| 2. Experience | Final WashU text | Open critiques in the WashU record below (para. 2) still apply. The CII sentence here says "outdated MATLAB code"; the C++ fixes were in that code (keep consistent with the Lazebnik paragraph). |
+| 3. ICT | Final WashU text, UIUC ending | Ending now reads "the University of Illinois Urbana-Champaign is a perfect fit." Other open critiques below still apply. |
+| 4. Wang (ORG) | **Done** | Accurate. Optional: delete the LaTeX comment on line 29 about the ORG name. |
+| 5. Lazebnik (ROVIS) | **Done** | Accurate. Imperfect phrasing kept on purpose. Optional typo-level only: "extends Mask2Former" → "extends the Mask2Former"; "only cover" → "only covered". |
+| 6. Closing | **Still WashU** | **Next task.** Rewrite for UIUC: name Wang and Lazebnik, real UIUC course names (Rowan's own comment: "need to find classes I would be interested in"), one sentence on why this pairing makes sense, and the company + research goal (see WashU record, para. 6). |
 | Formatting | Unchecked | UIUC length limit, citations, references page, required prompts. |
+| Source cleanup | Before sharing | Delete the comments on lines 29 and 34–35 ("% I will fix this later dad I promise", "% Also need to find classes…"). |
+
+**Writing style decision (2026-11-30):** Rowan keeps some imperfect grammar and sentence
+structure on purpose so the statement sounds human. Don't re-flag kept phrasing; check
+accuracy against the papers first.
+
+### Interview prep from the lab paragraphs
+
+**Wang / ORG (ICT alignment):**
+- ORG fixes the ground at Z = 1 in a camera-centered, gravity-aligned frame. Reconstructions
+  are scale-invariant / scale-ambiguous (Sec. 3.3; Supp. A). The ground fixes orientation and
+  contact, not metric scale.
+- ICT link: Polycam splats and a COLMAP mesh, each with its own scale and orientation
+  (7 unknowns; 4 if gravity and the ground were known in both). Don't claim ORG would have
+  solved it (single-image, object-level vs multi-view, scene-level).
+- Why the evolutionary search failed: the fitness rewarded pulling faces toward the splat
+  cloud's center, so the mesh collapsed. The "hot dog" (thin) shape suggests **per-axis**
+  scale; a uniform scale would give a small copy, not a thin one. **Confirm before an interview.**
+
+**Lazebnik / ROVIS (CII label propagation):**
+- ROVIS is video *instance segmentation*, not label propagation. The link is carrying object
+  identity across frames.
+- Track query = a learned per-object embedding passed to the next frame's decoder. Each frame is
+  re-segmented with no motion estimate. Training pairs are up to ±15 frames apart (UVO; ±5
+  elsewhere), even in reverse order (Sec. 3.2).
+- CII: drone footage of bridges, with classes for the deck underside, piers and pier footings.
+  **Plain single-scale Lucas–Kanade** (from an abandoned MATLAB class project; Rowan fixed the
+  C++ errors). It assumes small motion between frames and texture in each window; drone motion,
+  plain concrete and parallax at pier edges break this. Result: labels bled into neighboring
+  classes or disappeared.
+- Good interview answer: "It used single-scale LK, which assumes small motion; I've since
+  learned pyramidal (coarse-to-fine) LK exists for that, and low texture on concrete would still
+  be a problem." Keep pyramidal LK *out* of the statement.
+- Self-check: explain out loud, with no notes, (1) what a track query is and why it's the
+  opposite of LK, and (2) why LK broke on drone footage of concrete.
+
+**Not chosen:** the multi-objective angle on ROVIS (fixed λcls = 2, λmask = 5 from
+Mask2Former). It's thin and repeats the WashU/TTE angle.
 
 ---
 
@@ -53,6 +94,22 @@ final version and are not re-checked here.
   paragraph so it isn't repeated.
 - **Evolutionary computation:** you took a course and rewrote PushGP in Rust (on your
   GitHub). It's introduced in the Jacobs paragraph. Consider putting the repo link on the CV.
+- **ICT alignment attempt (corrected 2026-11-30):** SuGaR was tried but ran into
+  compute limits; it was **not** used for any result. Never say SuGaR produced the
+  splats or the mesh.
+  - **Failed attempt:** Polycam made the Gaussian splats; COLMAP was used to make a mesh of
+    the same scene. Two independent reconstructions, so they differed by an unknown
+    similarity transform (rotation, translation, scale: 7 unknowns). You tried an
+    evolutionary algorithm over candidate rotations and scales; the best results made the
+    mesh look very thin ("like a hot dog").
+  - **What worked:** Bentley iTwin Capture produced splats and a mesh that were already
+    aligned. The 7M-splat / 350K-face mapping in the ICT paragraph used that data.
+  - If both appear in a statement, make clear which data each part used.
+  - **Still unknown (find out before writing about why it failed):** was the scale
+    uniform or per-axis? What exactly did the fitness measure (mesh→splat only, or both
+    directions)? Candidate causes: per-axis scale or one-sided fitness letting the mesh
+    collapse, a mirror flip between Unity importers (unreachable by rotations, since O(3)
+    has two components), or a poor COLMAP mesh.
 - **Career goal:** you want to run your own company *and* do research. You told Dr. Jacobs
   about the company on a call in summer 2026, so the statement must stay consistent with that.
 

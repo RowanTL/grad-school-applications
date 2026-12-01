@@ -186,3 +186,90 @@ smoothness.
     between the two papers.
   - Extending to simplifying all features (function simplification); combining with
     surface reconstruction.
+
+## Floating No More / ORG (Man, Sheng, Zhang, Gui, Wang, CVPR 2025; arXiv 2407.18914). Yu-Xiong Wang lab (UIUC)
+
+UIUC authors: Yunze Man (first author, student), Liang-Yan Gui, Yu-Xiong Wang. Read from
+the arXiv v1 PDF in `papers/Floating_No_More.pdf` (page numbers below are that PDF's).
+
+- **What it does:** from one image, predicts two dense per-pixel fields with a PVTv2-b3
+  encoder and SegFormer-style decoder: (1) **pixel height** for the front *and* back
+  surface (pixel distance from an object point to its vertical projection on the ground,
+  from Sheng et al. 2022) and (2) a **perspective field** (latitude + up-vector, from Jin et
+  al. 2022). Camera FoV, pitch and roll come from grid-searching camera parameters against
+  the predicted perspective field (Sec. 3.3, p. 4). Plain ℓ2 regression; up-vector angles as
+  (sin, cos).
+- **Name:** abstract and Fig. 1 say "Object Reconstruction with Ground"; Sec. 1 says "with
+  the Ground". The abstract calls ORG a "task", Sec. 1 a "formulation".
+- **Reprojection (Sec. 3.3, Fig. 4, Eqs. 2–5, p. 5):** gravity-aligned frame centered on
+  the camera. Constraint 1: every ground point has the same Z, set to 1 "without loss of
+  generality … to obtain a scale-invariant 3D point cloud". So in effect the unit of length is
+  the camera's height above the ground. Constraint 2: an object point and its ground foot point share
+  X, Y, which gives the depth d = Xn/X = Yn/Y (Eq. 5 combines the two for numerical
+  robustness).
+- **Scale stays ambiguous.** Supp. A: reconstructions "preserve the 3D geometry … but are
+  scale-ambiguous"; for evaluation they apply a linear scale following LeReS. The ground
+  constraint fixes orientation (gravity), contact (no floating) and a *conventional* unit.
+  It does not recover metric scale.
+- **Results:** Table 4: best on AbsRel/δ1/LSIV/CD with their own camera estimate
+  (AbsRel 19.1, LSIV 0.93). Table 3 ablation: pixel height + perspective field beats depth or
+  off-the-shelf camera (LSIV 1.25 → 0.81). Table 2: gains grow with pitch diversity
+  (−0.02 / −0.09 / −0.27 LSIV).
+- **Limitations (Supp. C):** the front/back two-surface model is weak for intricate shapes,
+  especially back surfaces. Geometry only, no color or texture. Future work: use ORG geometry
+  as a prior for inpainting.
+- **Training data:** 3.36M renders of Objaverse objects, 6 random camera setups per object,
+  ground at z = 0, a CUDA ray tracer for front and back pixel height (Sec. 4.1, Supp. A).
+- **Tie-in to ICT:** see `statement-status.md` (UIUC section). It's the same ambiguity, but
+  ORG is single-image and object-level; don't claim it would have solved the ICT alignment.
+
+## ROVIS: Robust Online Video Instance Segmentation with Track Queries (Zhan, McKee, Lazebnik, arXiv 2211.09108, 2022). Lazebnik lab (UIUC)
+
+arXiv v1 only in `papers/Robust_Online_Seg.pdf`; check whether it was later published.
+
+- **What it does:** online video instance segmentation (detect + segment + track every
+  instance, fully supervised). Mask2Former per frame, plus TrackFormer-style **track
+  queries**: decoder output embeddings for detected objects are fed into the next frame's
+  decoder alongside the static queries. The mask is *re-predicted* each frame from the
+  carried embedding, not warped from the previous mask. A disappeared object → that query
+  predicts "background" (Fig. 1, Sec. 3.1).
+- **Task caveat:** VIS is not label propagation. Label propagation (closer to semi-supervised
+  VOS) starts from given annotations and carries them forward. ROVIS gets no first-frame
+  masks. Don't say ROVIS propagates labels; say it carries *object identity* forward.
+- **Training (Sec. 3.2):** pairs of frames x0, x1 sampled within ±15 (UVO) / ±5 (others);
+  x1 can come *before* x0, so it also trains on reversed motion. Loss Eq. 1 with fixed λcls = 2,
+  λmask = 5 (from Mask2Former). Track-query augmentation: drop a track query with
+  pFN = 0.2 (simulates a missed detection), add a background query as a false-positive track
+  with pFP = 0.2 (simulates termination/occlusion). Removing FP aug ≈ −3 AP, FN aug ≈ −2 AP on OVIS.
+- **Inference (Sec. 3.3):** keep a lost track for Δt = 9 frames before deleting it, so IDs
+  survive short occlusions. NMS because two track queries can latch onto the same object
+  (−2 AP on OVIS without it).
+- **Stated weakness (Sec. 4.2, YouTube-VIS discussion, p. 7):** tracking-by-detection
+  methods (IDOL, MinVIS) are "potentially less vulnerable than track queries to
+  propagation of errors from previous frames." ROVIS is slightly behind them on YouTube-VIS
+  (45.5 vs 46.4 / 47.4 AP).
+- **Results:** OVIS R50 30.2 AP (= IDOL high-res, > MinVIS 25.0; Mask2Former+IoU baseline
+  20.9). UVO R50 21.1 vs Mask2Former+IoU 18.2, IDOL 16.8. Swin-L OVIS 42.6 (high-res).
+  12 fps R50 / 5 fps Swin-L on an A40. Original TrackFormer is very weak (19.8 / 8.9 AP),
+  so the track-query idea needs a strong detector.
+- **Mask2Former+IoU baseline:** link each new-frame mask to the previous-frame mask with the
+  highest IoU. That's the simplest "propagation" baseline, and ROVIS beats it by ~9 AP on OVIS.
+- **Possible tie-in (CII optical-flow label propagation):** flow warps masks pixel by pixel,
+  so errors accumulate and occluded/disoccluded pixels have no correspondence. ROVIS carries
+  an appearance embedding and re-segments each frame, and it handles occlusion with
+  augmentations + Δt tolerance. Only use the failure modes Rowan actually saw at CII.
+- **What Rowan saw at CII (2026-11-30):** drone footage of bridges, moving camera; classes
+  for structural parts (deck underside, piers, pier footings at the ground). Labels **bled
+  into neighboring classes** and some **disappeared**. Best match: ROVIS's disappearance
+  handling (background class, Δt = 9, pFN/pFP augmentation, static queries pick up new
+  objects), because flow can only move existing labels and can't recover or start one.
+  Bleeding ↔ ROVIS re-segments each frame, so boundary errors don't accumulate.
+- **Flow method (confirmed):** Lucas–Kanade, from an abandoned MATLAB class project by a
+  student; Rowan fixed its C++ errors. Labels failed because LK didn't track the motion.
+  LK assumes small motion between frames and enough texture inside each window. Drone
+  footage of plain concrete breaks both, and windows that straddle a pier edge mix two
+  motions (→ bleeding). **Plain (single-scale) LK, not pyramidal** (confirmed; Rowan didn't
+  know pyramidal LK existed then). So large inter-frame motion is a strong candidate cause.
+  Don't imply in the statement that plain LK was chosen over pyramidal on purpose.
+- **Matching ROVIS detail:** training pairs are sampled up to ±15 frames apart (UVO), even in
+  reverse (Sec. 3.2), and no motion estimate is used at all. Large motion is what breaks LK.
