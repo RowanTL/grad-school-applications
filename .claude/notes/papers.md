@@ -273,3 +273,105 @@ arXiv v1 only in `papers/Robust_Online_Seg.pdf`; check whether it was later publ
   Don't imply in the statement that plain LK was chosen over pyramidal on purpose.
 - **Matching ROVIS detail:** training pairs are sampled up to ±15 frames apart (UVO), even in
   reverse (Sec. 3.2), and no motion estimate is used at all. Large motion is what breaks LK.
+
+## RenGen: Generating Images with as Many Tokens as the Scene Needs (Khosla, Mahajan, Sakalli, Hoiem, Forsyth, Schwing, arXiv 2611.33109, 23 Nov 2026). UIUC
+
+`papers/RenGen.pdf` (18 pages, 96 MB; extract with pdftotext, don't render). Last author
+**Alex Schwing**; Hoiem and Forsyth also on it. Builds on the Khosla/Hoiem/Schwing region-encoder
+line (REN [19], RELOCATE [20], T-REN [22], RVLM [21]). Ref [38], "Region-based representations
+revisited", has **Yu-Xiong Wang** as a co-author with Hoiem (small fact, useful in a Wang interview).
+
+- **What it does:** a latent diffusion model whose tokens are **regions**, not a fixed grid of
+  16×16 patches. Simple images get few tokens, busy ones many. Fewer tokens → simpler scene,
+  not worse quality. gFID 1.34 with 88 tokens on average (RAEv2: 1.06 with 256), 2.5× lower
+  latency, 2.6× fewer TFLOPs. The savings "come entirely from the shorter token sequence" (Sec. 4.4).
+- **Region encoder (Sec. 3.1):** Felzenszwalb–Huttenlocher (FH) segmentation (k = 100, σ = 0.8,
+  min 32 px), snapped to the patch grid. Patch ownership: smallest segment covering ≥ 25% of the
+  patch, else the largest. Frozen **DINOv3** ViT-L/16 features (7 layers) pooled per region by
+  cross-attention. 88 regions per image on average (5th/95th pct 34/151).
+- **Key fix (Sec. 4.2, Table 1):** pooled tokens forget *where* their region was. REN adds no
+  positional encoding and its regions overlap; DINOv3 encodes position only via RoPE inside
+  attention. Fix: add **random Fourier positional embeddings** to patch features *before*
+  pooling. An explicit mask code reconstructs as well but hurts generation (gFID 3.10 vs 1.34),
+  because the DiT must then generate precise mask codes.
+- **Decoder (Sec. 3.2):** one query per output 16×16 patch, carrying Fourier features of the same
+  random directions; cross-attends to the region tokens. Output resolution is independent of the
+  token count, so one model decodes 256 and 512 (Table 4).
+- **Point-anchored DiT (Sec. 3.4, 4.3, Fig. 4, Table 2):** P anchor points, uniform + 3 Lloyd
+  iterations. Each anchor owns its **Voronoi cell**; the frozen encoder pools within each cell to
+  give one target token per anchor. The anchor is the token's 2D RoPE position. The generator
+  infers each region's shape, size and content from the point. Alternatives were worse: unordered
+  set (gFID 6.32), borrowed train layout (1.02 but memorized; val layout 3.60), separate layout DiT
+  (2.47 and ~2× slower), joint layout (2.29).
+- **Detail worth quoting (Sec. 4.3):** the autoencoder is trained only on FH segments but
+  reconstructs almost as well from Voronoi cells of random points (rFID 0.332 vs 0.320; SLIC 0.323).
+  A content-blind partition is good enough, so no layout has to be generated.
+- **Complexity buckets (Sec. 4.1, Fig. 5):** tokens 134 → 46 across four buckets, gFID flat
+  (6.37–6.06), time 2.4× lower. BudgetPix degrades 11.06 → 22.82 under the same protocol.
+  Generated FH region count correlates with P (Spearman ρ = 0.94).
+- **Appendix A (training-free controls):** add anchors to refine a 32-token preview; transplant
+  objects by swapping tokens; move content by moving anchors (even sub-patch 5% shifts); inpaint
+  by regenerating tokens in some cells; blend objects by interpolating tokens (most change for
+  α ≈ 0.35–0.65).
+- **Limitations (Appendix F):** still behind the best patch model's gFID; "at very low token
+  counts, thin structures and small objects can be lost"; "edits follow the cells of their anchor
+  points rather than exact object outlines"; only class-conditional ImageNet; text-to-image is
+  next. Future work (Sec. 5): text-to-image, multi-resolution/aspect-ratio decoding, layout
+  editing, resizing/rotating objects.
+
+### What a DiT is
+
+**DiT = Diffusion Transformer** (Peebles & Xie, ICCV 2023, RenGen ref [33]). A diffusion model
+whose denoising network is a **transformer** instead of the older convolutional U-Net.
+
+- **Diffusion in one line:** training corrupts data with noise; the network learns to undo it.
+  To generate, start from pure noise and denoise step by step.
+- **Latent:** DiTs usually don't work on pixels. An autoencoder turns the image into a latent,
+  the DiT generates in that latent space, and the decoder turns the result into pixels.
+- **Tokens:** a standard DiT cuts the latent into a fixed grid of patches (256 tokens for a
+  256×256 image with 16×16 patches) and treats them like words in a sentence. Each step, the
+  noisy tokens plus the timestep and class label go in; the transformer predicts how to remove
+  the noise. Self-attention lets every token look at every other token.
+- **Why token count matters:** attention cost grows with the square of the number of tokens,
+  and the DiT runs once per denoising step (50 steps here). Fewer tokens → much cheaper. That's
+  RenGen's whole efficiency argument: 88 tokens instead of 256.
+- **RenGen's DiT specifically:** RAE's DiT^DH-XL (28 blocks + a wide, shallow "DDT" head,
+  876.5M parameters). Inputs: a variable-length *set* of P region tokens, no patch grid; each
+  token's only position is its anchor point via 2D RoPE; timestep, class and P enter as extra
+  in-context tokens. Trained with **flow matching**: x_t = (1 − t)x + tε (t = 0 clean, t = 1
+  pure noise), the network predicts the clean x and the loss is on the implied velocity.
+  Sampling: 50 Euler steps from noise, with internal guidance (no CFG).
+- Quick contrast for an interview: a **patch** DiT only has to decide *what* goes in each fixed
+  grid cell; RenGen's DiT also has to decide *where* each region's boundaries are, which is why
+  the anchor-point design matters.
+
+### Idea for a lab paragraph (2026-12-01, not yet written)
+
+Use the **ICT splat-to-face mapping** for step 3. It's the one ICT piece not already used: the
+Wang paragraph uses the ICT alignment, and the Lazebnik paragraph uses CII.
+
+- **Connection:** each of the ~7M splats was assigned to the mesh face holding its closest point.
+  That partitions space into regions owned by each face (a Voronoi partition with triangles as
+  sites), and each face's physics applied to its splats. RenGen builds its DiT targets the same way:
+  each anchor point owns its Voronoi cell and pools the features inside (Sec. 3.4, Fig. 4).
+- **Step 2 detail:** Sec. 4.3: trained only on FH segments, the autoencoder reconstructs almost as
+  well from Voronoi cells of random points (rFID 0.332 vs 0.320). A content-blind, nearest-point
+  partition is good enough, which is why RenGen needn't generate a layout. Nearest-face assignment
+  is content-blind the same way.
+- **Step 4 curiosity:** Appendix F says edits follow anchor cells, not object outlines, and thin
+  structures can be lost at low token counts. Question: when is a nearest-point partition good
+  enough, and when must it follow object boundaries?
+- **Open question for Rowan:** did nearest-face assignment ever put splats on the wrong surface
+  (thin railings/poles, corners where surfaces meet, "floater" splats far from any face)? If yes,
+  that's a concrete step-3 detail matching RenGen's limitation. If no, keep step 3 at the
+  structural parallel and don't invent a failure.
+- **Rough shape for step 3 (Rowan to rephrase):** "At ICT, I gave each splat the physics of its
+  closest mesh face, which divides space into regions owned by each face, much like RenGen's
+  Voronoi cells around anchor points."
+- **Avoid:** saying RenGen works in 3D or would help with splats (it's 2D, class-conditional
+  ImageNet only). Riskier alternative: splats are themselves "as many primitives as the scene
+  needs" (3DGS densifies where there's detail), but Rowan didn't train the splats (Polycam / iTwin
+  Capture did), so only use it if uneven splat density was actually seen in the data.
+- **5-minute interview test:** how FH places boundaries; what Lloyd's algorithm does to the anchors
+  (spreads them evenly); why pooling DINOv3 features loses position and how Fourier embeddings
+  before pooling fix it (Sec. 4.2); what a DiT is (above).

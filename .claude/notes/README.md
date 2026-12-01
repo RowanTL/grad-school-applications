@@ -1,7 +1,8 @@
 # Notes: PhD Statements of Purpose
 
 Sessions: 2026-11-28 (two sessions, WashU), 2026-11-30 (UIUC: Wang and Lazebnik paragraphs written),
-2026-12-01 (UIUC: Wang paragraph revised after admissions feedback; ICT search was 9 unknowns). Notes from
+2026-12-01 (UIUC: Wang paragraph revised after admissions feedback; ICT search was 9 unknowns; RenGen read,
+idea for a paragraph using the ICT splat-to-face mapping is in `papers.md`). Notes from
 working sessions with Claude on PhD statements of purpose and the faculty papers in `papers/`.
 
 - **WashU: submitted** (final version committed in `1cbef12`, `washu/personal_statement.tex`).
