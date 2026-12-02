@@ -356,15 +356,30 @@ Wang paragraph uses the ICT alignment, and the Lazebnik paragraph uses CII.
   each anchor point owns its Voronoi cell and pools the features inside (Sec. 3.4, Fig. 4).
 - **Step 2 detail:** Sec. 4.3: trained only on FH segments, the autoencoder reconstructs almost as
   well from Voronoi cells of random points (rFID 0.332 vs 0.320). A content-blind, nearest-point
-  partition is good enough, which is why RenGen needn't generate a layout. Nearest-face assignment
-  is content-blind the same way.
+  partition is good enough, which is why RenGen needn't generate a layout. (Correction 2026-12-01:
+  nearest-face assignment is *not* content-blind. Its sites are the mesh faces, i.e. the scene's
+  own surfaces, so the partition follows object boundaries by construction. That's a contrast
+  with RenGen, not a parallel.)
 - **Step 4 curiosity:** Appendix F says edits follow anchor cells, not object outlines, and thin
   structures can be lost at low token counts. Question: when is a nearest-point partition good
   enough, and when must it follow object boundaries?
-- **Open question for Rowan:** did nearest-face assignment ever put splats on the wrong surface
-  (thin railings/poles, corners where surfaces meet, "floater" splats far from any face)? If yes,
-  that's a concrete step-3 detail matching RenGen's limitation. If no, keep step 3 at the
-  structural parallel and don't invent a failure.
+- **Step 4 worked out (2026-12-01):** the key distinction is whether the partition is only a
+  container or is itself what you act on. In reconstruction the cell is a container: each token
+  carries position via Fourier embeddings (Sec. 4.2), and decoder queries "gather detail from the
+  regions that cover it, regardless of their number or layout" (Sec. 1), so blind cells work. In
+  editing the cell becomes the unit you act on ("The edited region is simply a set of tokens
+  selected by their anchor points", App. A.2), and "Edits follow the cells of their anchor points
+  rather than exact object outlines" (App. F). The ICT assignment was the second kind (a hard
+  label: each splat takes one face's physics), so it had to follow real surfaces. **Caution:**
+  App. F frames "thin structures and small objects can be lost" as a token-count trade-off
+  ("inherent to any compressed latent"), not a cell-boundary issue. Don't attribute it to the
+  Voronoi cells.
+- **Answered 2026-12-01: no misassignments.** With the aligned iTwin Capture splats and mesh, no
+  splat went to the wrong face. Keep step 3 to the structural parallel; don't invent a failure.
+  Possible framing: at ICT the sites *were* the geometry (faces), and it worked cleanly; RenGen's
+  sites are content-blind points, yet Sec. 4.3 shows they work almost as well as real segments.
+  That contrast leads into the step-4 question. Credit the aligned data: the splats and mesh came
+  from one iTwin Capture reconstruction.
 - **Rough shape for step 3 (Rowan to rephrase):** "At ICT, I gave each splat the physics of its
   closest mesh face, which divides space into regions owned by each face, much like RenGen's
   Voronoi cells around anchor points."
@@ -375,3 +390,91 @@ Wang paragraph uses the ICT alignment, and the Lazebnik paragraph uses CII.
 - **5-minute interview test:** how FH places boundaries; what Lloyd's algorithm does to the anchors
   (spreads them evenly); why pooling DINOv3 features loses position and how Fourier embeddings
   before pooling fix it (Sec. 4.2); what a DiT is (above).
+
+## Generative Blocks World: Moving Things Around in Pictures (Vavilala, Jain, Vasanth, Forsyth, Bhattad; ICLR 2026; arXiv 2506.20703v2, 20 Mar 2026). UIUC, target: **Forsyth**
+
+`papers/Generative_Blocks_World.pdf` (34 pages, 41 MB; extract with pdftotext). Bib key
+`vavilala2026blocksworld` (in `uiuc/references.bib`). Forsyth's own group: Vavilala, Jain and Vasanth
+are UIUC; Bhattad (last author) is a former Forsyth student, now at Johns Hopkins. Forsyth is the senior
+UIUC author. It builds on Vavilala & Forsyth's *Convex Decomposition of Indoor Scenes* (CDIS, 2023) and
+its ensembling follow-up (Vavilala et al. 2025a). Main text is 10 pages; the rest is appendix.
+
+- **What it does (Abstract, Fig. 2):** an image editor where you edit the *3D scene*, not pixels.
+  (1) Fit a small set of convex 3D primitives to an image. (2) Move, scale or delete primitives, or move
+  the camera. (3) Render the edited primitives to a depth map. (4) A pretrained depth-conditioned FLUX
+  model (rectified flow, **no fine-tuning**) generates the new image, guided by a "texture hint" so
+  objects keep their look.
+- **Why explicit 3D (Sec. 1):** three properties a 2D editor can't guarantee: *shape constancy*
+  (a moved object is seen from a new aspect and shrinks/grows with distance), *contact consistency*
+  ("A user who moves (say) a tin on a table generally expects the tin to remain in contact with the
+  table"), *shape completion* (hidden backs of objects).
+- **The four properties of primitives (Sec. 1, Sec. 5):** *selectable*; *object-linked* ("a
+  segmentation by primitives is close to a segmentation by objects", "our primitives respect object
+  boundaries rather well"); *accurate* (depth from primitives is close to the real depth); *variable
+  scale* (same scene with K = 4 … 72 primitives, coarse or fine edits).
+- **Primitives (Sec. 3.1):** CVXNet-style convex polytopes, each the intersection of **12 half-spaces**
+  (A.1; more faces and no symmetry fit better than cuboids). Half-plane H_h(x) = n_h·x + d_h. A convex
+  shape's SDF is the max over its planes; they use a smooth **LogSumExp** instead so it's
+  differentiable, then a sigmoid turns SDF into an inside/outside indicator. δ = smoothness, σ =
+  sharpness.
+- **Fitting:** ResNet-18 (RGB-D input) + 3 FC layers predicts primitive parameters, then gradient
+  refinement at test time. **No ground-truth primitives exist**, so supervision is a depth map
+  (DepthAnythingv2 on 1.8M LAION images, lifted to a point cloud with the pinhole model, A.1); the loss
+  asks primitives to classify 3D samples near the depth surface correctly. **A separate network per K**
+  (Sec. 3.1: "the SOTA of primitive prediction requires a different trained model for each primitive
+  count K"); the 2025a ensembling can pick K automatically.
+- **Accuracy (Table 2):** depth AbsRel 0.0376 at K = 4 → 0.0194 at K = 60; flat after 60 ("bias-variance
+  problems fitting more than 60 primitives").
+- **Texture hint (Sec. 3.3, Algorithms 1–2):** every pixel knows which primitive it hit (`convex_map`)
+  and its 3D point. For each pixel in the new view, undo that primitive's edit, then find the **nearest
+  3D point of the same primitive** in the original view; keep it only within `max_distance` = 0.005;
+  confidence = 1 − d/d_max. Copy that pixel's colour → hint image. Key sentence: "if a primitive moves,
+  its texture moves with it." Low-confidence areas (near primitive boundaries, uncovered holes) are
+  dilated by 9 px and left for the generator. Holes are pre-filled by "Voronoi inpainting" (nearest
+  valid pixel, KD-tree, A.2). Hint + correspondence: ~1–2 s/image; FLUX 30 steps: ~3 s on an H100.
+- **Allowed edits (Algorithm 1 `ApplyTransform`):** translation, rotation **about the Y axis only**
+  (one angle θ), and **one uniform scale factor**. (Interview link to the Wang paragraph's 7-vs-9
+  unknowns: they use a single scale, too. Trivia only.)
+- **Results:** vs LooseControl (Table 1, K = 10, 48 images, random camera moves): AbsRel 0.072 vs 0.143,
+  PSNR 18.7 vs 6.65. DragBench (Table 4): the hint is what matters (PSNR 8.42 no hint → 14.24 with hint).
+  Fig. 9 compares with Reve, ChatGPT and Gemini (all added a seconds hand to the clock).
+- **Limitations (Sec. 5, Fig. 8):** "difficulty with some non-convex shapes (e.g. underside of a chair
+  or handle of a coffee mug)"; "more primitives, or more types of primitive might help". Hints don't
+  move lighting (reflections/shadows stay behind). In clutter or near image edges, fitting can
+  "incorrectly merg[e] adjacent objects (bottle and paper towel)". Large rotations (50°) fail. Edits
+  that contradict the prompt cause trouble (Fig. 11). No view-dependent lighting, no video.
+- **Paper inconsistency to avoid quoting (Sec. 3.2):** the text says m "specifies regions where the hint
+  should guide the output", but the update is x_t = (1 − m)·x_hint,t + m·x_t, so m = 1 means *ignore*
+  the hint and generate. A.2 matches the formula (low-confidence pixels → synthesize new texture). If
+  asked: m marks where the model generates freely.
+
+### Possible connections for Rowan (2026-12-01, not yet chosen)
+
+1. **ICT splat-to-face mapping ↔ the texture hint (strongest).** Both bind appearance to a coarse
+   geometric proxy so that what happens to the proxy carries the appearance. ICT: splats (appearance)
+   each take the physics of their closest mesh face (geometry/collision proxy). Blocks World: pixels
+   (appearance) carry their primitive's ID, and "if a primitive moves, its texture moves with it."
+   Both rest on a nearest-point search with a geometric data structure. Honest scope: the ICT mesh and
+   splats came already aligned from one iTwin Capture reconstruction, and no splat went to the wrong
+   face; Blocks World *fits* its proxy, and Fig. 8 shows where that fit merges objects. **Avoid:**
+   proposing to speed up Algorithm 1 (pseudocode is brute force, but runtime is only 1–2 s and their
+   inpainting already uses a KD-tree); claiming Blocks World uses splats or meshes (it uses depth
+   maps and primitives and explicitly avoids meshes, Sec. 2).
+2. **Topology ↔ the mug handle (good step 4).** Each convex primitive is contractible: no holes. A
+   mug handle (a genus-1 feature) or the open space under a chair can only come from several
+   primitives arranged around the gap. Ties to the topology independent study and TDA (Spring 2027,
+   persistent homology). Curiosity, not a fix: how does the needed K relate to a shape's topology, and
+   could topological features tell you where more primitives are needed? **Careful:** a union of
+   convex pieces *can* have a hole (four boxes make a ring), so say "one primitive can't", not "primitives
+   can't".
+3. **RenGen follow-up (if useful as an idea, not in the statement).** Rowan's RenGen question was when
+   a partition must follow objects. Blocks World's primitives are built to be "object-linked", and
+   Fig. 8 shows where that fails (merged bottle and paper towel). The question carries over; the paper
+   doesn't need to be cited.
+- **Overlap to avoid:** "contact consistency" (tin on table) echoes ORG's ground contact. The Wang
+  paragraph already uses the ICT alignment, so don't reuse alignment here.
+- **5-minute interview test:** (1) a convex polytope as an intersection of half-spaces, why its SDF is
+  a max over planes, why LogSumExp; (2) how primitives are fit without ground-truth primitives;
+  (3) how the texture hint is built and what the confidence mask does; (4) why depth conditioning
+  needs no fine-tuning while LooseControl needed LoRA (their primitive depth is accurate enough);
+  (5) rectified flow in one line (same family as RenGen's flow matching).

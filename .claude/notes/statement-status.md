@@ -2,6 +2,8 @@
 
 ## UIUC (current): `uiuc/personal_statement.tex`
 
+**Deadline: 2026-12-15** (pushed back from 2026-12-01).
+
 Started 2026-11-30 from the submitted WashU statement, minus the Jacobs and Ju paragraphs.
 Advisors targeted: **Dr. Yu-Xiong Wang** (ORG paper) and **Dr. Svetlana Lazebnik** (ROVIS
 paper). Both lab paragraphs were finished on 2026-11-30.
@@ -13,6 +15,7 @@ paper). Both lab paragraphs were finished on 2026-11-30.
 | 3. ICT | Final WashU text, UIUC ending | Ending now reads "the University of Illinois Urbana-Champaign is a perfect fit." Other open critiques below still apply. |
 | 4. Wang (ORG) | **Revised 2026-12-01** | An admissions reader said the ICT alignment wasn't tied closely enough to Wang's work. Revised to: independently generated splats/mesh → per-axis search vs ORG's single global scale → collapse → ground-plane priors. Accurate against Sec. 3.3 / Supp. A. Optional: delete the LaTeX comment on line 29 about the ORG name. |
 | 5. Lazebnik (ROVIS) | **Done** | Accurate. Imperfect phrasing kept on purpose. Optional typo-level only: "extends Mask2Former" → "extends the Mask2Former"; "only cover" → "only covered". |
+| 5b. RenGen (line 32) | **Drafted 2026-12-01, reviewed; paper likely to change** | Rowan is targeting **Forsyth** (decided 2026-12-01). RenGen is a weak fit: Forsyth is 5th of 6 authors on a Khosla/Hoiem/Schwing line of work. Candidate replacement: *Generative Blocks World* (Vavilala, Jain, Vasanth, Forsyth, Bhattad; ICLR 2026; arXiv 2506.20703), from Forsyth's own group, with editable convex 3D primitives. **Read 2026-12-01**: PDF in `papers/`, bib key `vavilala2026blocksworld`, notes and three candidate connections in `papers.md`. Also: Lazebnik and Forsyth co-wrote *Shadows Don't Lie and Lines Can't Bend!* (CVPR 2024, arXiv 2311.17138), a possible bridge for the closing. Step 2 missing: the question uses "image-independent" and "edits" without setting either up (Sec. 3.4, Sec. 4.3, App. F). ICT sentence says "similar" but the point is the contrast (faces follow real surfaces). Typos: "voronoi", "instead off", "canvas" twice. |
 | 6. Closing | **Still WashU** | **Next task.** Rewrite for UIUC: name Wang and Lazebnik, real UIUC course names (Rowan's own comment: "need to find classes I would be interested in"), one sentence on why this pairing makes sense, and the company + research goal (see WashU record, para. 6). |
 | Formatting | Unchecked | UIUC length limit, citations, references page, required prompts. |
 | Source cleanup | Before sharing | Delete the comments on lines 29 and 34–35 ("% I will fix this later dad I promise", "% Also need to find classes…"). |

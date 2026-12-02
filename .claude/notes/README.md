@@ -2,13 +2,19 @@
 
 Sessions: 2026-11-28 (two sessions, WashU), 2026-11-30 (UIUC: Wang and Lazebnik paragraphs written),
 2026-12-01 (UIUC: Wang paragraph revised after admissions feedback; ICT search was 9 unknowns; RenGen read,
-idea for a paragraph using the ICT splat-to-face mapping is in `papers.md`). Notes from
+idea for a paragraph using the ICT splat-to-face mapping is in `papers.md`; RenGen paragraph drafted, then
+Rowan chose to target **Forsyth** and RenGen was judged a weak fit; *Generative Blocks World* downloaded and
+read as the replacement). Notes from
 working sessions with Claude on PhD statements of purpose and the faculty papers in `papers/`.
 
 - **WashU: submitted** (final version committed in `1cbef12`, `washu/personal_statement.tex`).
   The WashU-specific notes are kept as a record and as material to reuse.
-- **UIUC: in progress.** The current file is `uiuc/personal_statement.tex` (UIUC calls it
-  the "Academic Statement").
+- **UIUC: in progress. Deadline: 2026-12-15** (pushed back from 2026-12-01). Rowan paused on
+  2026-12-01 evening for other schoolwork. The current file is `uiuc/personal_statement.tex` (UIUC
+  calls it the "Academic Statement").
+- **Where the Forsyth paragraph stopped (line 33):** step 1 (first sentence) is checked and accurate.
+  One typo left: the last "primatives" → "primitives". Next: step 2, the specific detail. Candidate
+  connections are in `papers.md` (Generative Blocks World section).
 
 ## Files in this folder
 
