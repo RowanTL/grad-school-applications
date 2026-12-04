@@ -5,8 +5,9 @@
 **Deadline: 2026-12-15** (pushed back from 2026-12-01).
 
 Started 2026-11-30 from the submitted WashU statement, minus the Jacobs and Ju paragraphs.
-Advisors targeted: **Dr. Yu-Xiong Wang** (ORG paper) and **Dr. Svetlana Lazebnik** (ROVIS
-paper). Both lab paragraphs were finished on 2026-11-30.
+Advisors targeted: **Dr. Yu-Xiong Wang** (ORG paper), **Dr. David Forsyth** (*Generative Blocks
+World*) and **Dr. Svetlana Lazebnik** (ROVIS paper). Wang and Lazebnik paragraphs finished
+2026-11-30; Forsyth paragraph finished 2026-12-04.
 
 | Paragraph | Status | Next step |
 |---|---|---|
@@ -15,10 +16,10 @@ paper). Both lab paragraphs were finished on 2026-11-30.
 | 3. ICT | Final WashU text, UIUC ending | Ending now reads "the University of Illinois Urbana-Champaign is a perfect fit." Other open critiques below still apply. |
 | 4. Wang (ORG) | **Revised 2026-12-01** | An admissions reader said the ICT alignment wasn't tied closely enough to Wang's work. Revised to: independently generated splats/mesh → per-axis search vs ORG's single global scale → collapse → ground-plane priors. Accurate against Sec. 3.3 / Supp. A. Optional: delete the LaTeX comment on line 29 about the ORG name. |
 | 5. Lazebnik (ROVIS) | **Done** | Accurate. Imperfect phrasing kept on purpose. Optional typo-level only: "extends Mask2Former" → "extends the Mask2Former"; "only cover" → "only covered". |
-| 5b. RenGen (line 32) | **Drafted 2026-12-01, reviewed; paper likely to change** | Rowan is targeting **Forsyth** (decided 2026-12-01). RenGen is a weak fit: Forsyth is 5th of 6 authors on a Khosla/Hoiem/Schwing line of work. Candidate replacement: *Generative Blocks World* (Vavilala, Jain, Vasanth, Forsyth, Bhattad; ICLR 2026; arXiv 2506.20703), from Forsyth's own group, with editable convex 3D primitives. **Read 2026-12-01**: PDF in `papers/`, bib key `vavilala2026blocksworld`, notes and three candidate connections in `papers.md`. Also: Lazebnik and Forsyth co-wrote *Shadows Don't Lie and Lines Can't Bend!* (CVPR 2024, arXiv 2311.17138), a possible bridge for the closing. Step 2 missing: the question uses "image-independent" and "edits" without setting either up (Sec. 3.4, Sec. 4.3, App. F). ICT sentence says "similar" but the point is the contrast (faces follow real surfaces). Typos: "voronoi", "instead off", "canvas" twice. |
-| 6. Closing | **Still WashU** | **Next task.** Rewrite for UIUC: name Wang and Lazebnik, real UIUC course names (Rowan's own comment: "need to find classes I would be interested in"), one sentence on why this pairing makes sense, and the company + research goal (see WashU record, para. 6). |
+| 5b. Forsyth (*Generative Blocks World*, line 32) | **Done 2026-12-04** | Replaced RenGen (Forsyth 5th of 6 authors, weak fit; RenGen and topology drafts deleted from the source). Four steps: (1) primitive-based 3D image editor, variable number of primitives (Abstract, Sec. 1); (2) texture follows its primitive via which-primitive-each-pixel-hit + nearest point (Sec. 3.3, Algs. 1–2); (3) ICT: splats bound to closest mesh faces; (4) ICT data came pre-aligned, so: how does the correspondence hold up when fitting merges objects into one primitive (Fig. 8 caption). Accurate. Last open wording point: "copying the color of the nearest point" is right if read as nearest *3D* point (see `papers.md`, exact mechanism). Also: Lazebnik and Forsyth co-wrote *Shadows Don't Lie and Lines Can't Bend!* (CVPR 2024, arXiv 2311.17138), a possible bridge for the closing. |
+| 6. Closing | **Started 2026-12-04, still mostly WashU text** | **Next task.** Now names Wang, Forsyth and Lazebnik and lists Deep Learning Theory and Computer Vision (verify these are real UIUC course names). Still to do: replace the generic WashU phrases (vibrant program, cutting-edge, countless courses, international prominence, convergence), one sentence on why these three together make sense, and the company + research goal (see WashU record, para. 6). "applying to University of Illinois" may want "the". |
 | Formatting | Unchecked | UIUC length limit, citations, references page, required prompts. |
-| Source cleanup | Before sharing | Delete the comments on lines 29 and 34–35 ("% I will fix this later dad I promise", "% Also need to find classes…"). |
+| Source cleanup | Before sharing | Delete the comments on line 29 (ORG name) and lines 36–37 ("% I will fix this later dad I promise", "% Also need to find classes…"). The RenGen and topology comments are already gone. |
 
 **Writing style decision (2026-11-30):** Rowan keeps some imperfect grammar and sentence
 structure on purpose so the statement sounds human. Don't re-flag kept phrasing; check
@@ -62,6 +63,24 @@ accuracy against the papers first.
   be a problem." Keep pyramidal LK *out* of the statement.
 - Self-check: explain out loud, with no notes, (1) what a track query is and why it's the
   opposite of LK, and (2) why LK broke on drone footage of concrete.
+
+**Forsyth / Generative Blocks World (ICT splat-to-face ↔ texture hint):**
+- What "nearest point" means (Algorithms 1–2): one 3D point per pixel, where its ray hits a
+  primitive. For an edited-view pixel: undo the primitive's edit, brute-force nearest 3D point among
+  the *same primitive's* points in the original view, keep if d ≤ 0.005, confidence 1 − d/d_max.
+  The colour is bilinearly sampled from that point's original pixel. Confidence < 0.1 skipped.
+- Low-confidence regions are dilated by 9 px and left for FLUX to generate (App. A.2). That mask is
+  where the step 4 question lives.
+- Fig. 8 cause: sparse depth in clutter or near image edges makes fitting merge adjacent objects
+  (bottle and paper towel); then the texture follows the wrong object.
+- ICT parallel and its limit: both are nearest searches in 3D (splat centre → closest face via
+  parry3d; edited point → nearest original point). ICT's mesh and splats came pre-aligned from one
+  iTwin Capture reconstruction, so the proxy was never wrong; Blocks World *fits* its proxy.
+- Don't propose speeding up Algorithm 1 (only 1–2 s, and their inpainting already uses a KD-tree).
+  Don't say Blocks World uses splats or meshes.
+- Self-check: explain out loud (1) a convex polytope as an intersection of half-spaces and why
+  LogSumExp, (2) how primitives are fit with no ground-truth primitives, (3) the texture hint, steps
+  1–4 above.
 
 **Not chosen:** the multi-objective angle on ROVIS (fixed λcls = 2, λmask = 5 from
 Mask2Former). It's thin and repeats the WashU/TTE angle.

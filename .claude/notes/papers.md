@@ -429,7 +429,21 @@ its ensembling follow-up (Vavilala et al. 2025a). Main text is 10 pages; the res
   and its 3D point. For each pixel in the new view, undo that primitive's edit, then find the **nearest
   3D point of the same primitive** in the original view; keep it only within `max_distance` = 0.005;
   confidence = 1 − d/d_max. Copy that pixel's colour → hint image. Key sentence: "if a primitive moves,
-  its texture moves with it." Low-confidence areas (near primitive boundaries, uncovered holes) are
+  its texture moves with it." **Exact mechanism (checked 2026-12-04 against Algorithms 1–2, App.
+  p. 26–27):**
+  1. Each view has a point cloud with **one 3D point per pixel**: where that pixel's ray hits a primitive
+     (Sec. 3.3, "point clouds at the ray-primitive intersection points"). Rendered from the primitives,
+     *not* the depth-lifted training cloud of App. A.1.
+  2. For each pixel of primitive p in the edited view: take its 3D point, apply `ApplyTransform` (the
+     *inverse* edit: translation, Y rotation, scale), then a **brute-force nearest-neighbour search in
+     ℝ³** over p's points in the original view.
+  3. If d ≤ d_max = 0.005, store the nearest point's **pixel coordinates** (y₁*, x₁*) in the
+     correspondence map R, confidence W = 1 − d/d_max.
+  4. Algorithm 2 **bilinearly samples the original image** at those pixel coordinates to fill the hint;
+     correspondences with confidence < 0.1 are skipped.
+  So: "nearest" is measured between **3D points**; the **colour** comes from the original **pixel**
+  that point came from. Undoing the edit before the search is why texture follows the primitive.
+  Same shape as ICT (splat centre → closest face, a nearest search in 3D). Low-confidence areas (near primitive boundaries, uncovered holes) are
   dilated by 9 px and left for the generator. Holes are pre-filled by "Voronoi inpainting" (nearest
   valid pixel, KD-tree, A.2). Hint + correspondence: ~1–2 s/image; FLUX 30 steps: ~3 s on an H100.
 - **Allowed edits (Algorithm 1 `ApplyTransform`):** translation, rotation **about the Y axis only**
@@ -448,7 +462,13 @@ its ensembling follow-up (Vavilala et al. 2025a). Main text is 10 pages; the res
   the hint and generate. A.2 matches the formula (low-confidence pixels → synthesize new texture). If
   asked: m marks where the model generates freely.
 
-### Possible connections for Rowan (2026-12-01, not yet chosen)
+### Possible connections for Rowan (2026-12-01; **#1 chosen 2026-12-04**)
+
+**Outcome (2026-12-04):** #1 is in the statement, with the Fig. 8 merge as step 4. #2 (topology)
+was drafted and dropped: the step 4 sentence ("homological structure on these convex primitives")
+didn't hold up, since each convex primitive is contractible and has trivial homology; a hole can only
+show up in the target shape or in a union of primitives. Mug handle = Sec. 5 (Discussion), not
+"future work" (the paper's one future-work sentence is about correspondences inside network layers).
 
 1. **ICT splat-to-face mapping ↔ the texture hint (strongest).** Both bind appearance to a coarse
    geometric proxy so that what happens to the proxy carries the appearance. ICT: splats (appearance)

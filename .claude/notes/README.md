@@ -4,17 +4,16 @@ Sessions: 2026-11-28 (two sessions, WashU), 2026-11-30 (UIUC: Wang and Lazebnik 
 2026-12-01 (UIUC: Wang paragraph revised after admissions feedback; ICT search was 9 unknowns; RenGen read,
 idea for a paragraph using the ICT splat-to-face mapping is in `papers.md`; RenGen paragraph drafted, then
 Rowan chose to target **Forsyth** and RenGen was judged a weak fit; *Generative Blocks World* downloaded and
-read as the replacement). Notes from
+read as the replacement), 2026-12-04 (UIUC: Forsyth / *Generative Blocks World* paragraph written and
+checked through all four steps; exact texture-hint mechanism recorded in `papers.md`). Notes from
 working sessions with Claude on PhD statements of purpose and the faculty papers in `papers/`.
 
 - **WashU: submitted** (final version committed in `1cbef12`, `washu/personal_statement.tex`).
   The WashU-specific notes are kept as a record and as material to reuse.
-- **UIUC: in progress. Deadline: 2026-12-15** (pushed back from 2026-12-01). Rowan paused on
-  2026-12-01 evening for other schoolwork. The current file is `uiuc/personal_statement.tex` (UIUC
-  calls it the "Academic Statement").
-- **Where the Forsyth paragraph stopped (line 33):** step 1 (first sentence) is checked and accurate.
-  One typo left: the last "primatives" → "primitives". Next: step 2, the specific detail. Candidate
-  connections are in `papers.md` (Generative Blocks World section).
+- **UIUC: in progress. Deadline: 2026-12-15** (pushed back from 2026-12-01). The current file is
+  `uiuc/personal_statement.tex` (UIUC calls it the "Academic Statement").
+- **All three lab paragraphs are done** (Wang, Forsyth, Lazebnik). **Next: the closing paragraph**
+  (line 38), started 2026-12-04 but still mostly WashU phrasing. See `statement-status.md`.
 
 ## Files in this folder
 
@@ -30,14 +29,15 @@ working sessions with Claude on PhD statements of purpose and the faculty papers
 
 ### UIUC (current)
 
-- **Advisors targeted:** Dr. Yu-Xiong Wang (*Floating No More* / ORG, `man2025floatingnomore`)
-  and Dr. Svetlana Lazebnik (ROVIS, `zhan2022rovis`). **Both lab paragraphs are done**
-  (2026-11-30). On 2026-12-01 the Wang paragraph was revised after an admissions reader said
+- **Advisors targeted:** Dr. Yu-Xiong Wang (*Floating No More* / ORG, `man2025floatingnomore`),
+  Dr. David Forsyth (*Generative Blocks World*, `vavilala2026blocksworld`) and Dr. Svetlana
+  Lazebnik (ROVIS, `zhan2022rovis`). **All three lab paragraphs are done** (Wang and Lazebnik
+  2026-11-30, Forsyth 2026-12-04). On 2026-12-01 the Wang paragraph was revised after an admissions reader said
   the ICT alignment wasn't tied closely enough to Wang's work. It now contrasts the per-axis
   scale search with ORG's single global scale. Paper notes are in `papers.md`; interview prep
   is in `statement-status.md`.
-- **Next task: the closing paragraph**, which is still the WashU one (Jacobs, Ju, WashU courses).
-  It needs UIUC course names (Rowan hasn't picked them yet) and both advisors by name.
+- **Next task: the closing paragraph.** It now names all three and lists Deep Learning Theory and
+  Computer Vision (verify the course names), but the rest is still the generic WashU text.
 - The opening says "geometrical and topological aspects of computer vision and graphics".
   Check that it still covers the Lazebnik (video tracking) paragraph.
 - The opening, experience and ICT paragraphs are otherwise the final WashU text. The ICT
