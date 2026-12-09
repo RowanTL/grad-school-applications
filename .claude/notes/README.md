@@ -14,6 +14,9 @@ working sessions with Claude on PhD statements of purpose and the faculty papers
   `uiuc/personal_statement.tex` (UIUC calls it the "Academic Statement").
 - **All three lab paragraphs are done** (Wang, Forsyth, Lazebnik). **Next: the closing paragraph**
   (line 38), started 2026-12-04 but still mostly WashU phrasing. See `statement-status.md`.
+- **UMKC: in progress.** Target: Dr. Cheng Han (*Re-Imagining Multimodal Instruction Tuning*, MRT,
+  `liu2025mrt`, now in `umkc/references.bib`). Paper notes added 2026-12-09 in `papers.md`. The Han
+  paragraph (line ~28 of `umkc/personal_statement.tex`) is the next thing to write.
 
 ## Files in this folder
 

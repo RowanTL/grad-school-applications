@@ -1,6 +1,6 @@
 # Paper Notes
 
-Notes on the five PDFs in `papers/`, checked against the text during the session.
+Notes on the PDFs in `papers/`, checked against the text during the session.
 Section, figure, table and page references are given so claims can be checked again.
 
 ---
@@ -498,3 +498,65 @@ show up in the target shape or in a union of primitives. Mug handle = Sec. 5 (Di
   (3) how the texture hint is built and what the confidence mask does; (4) why depth conditioning
   needs no fine-tuning while LooseControl needed LoRA (their primitive depth is accurate enough);
   (5) rectified flow in one line (same family as RenGen's flow matching).
+
+## Re-Imagining Multimodal Instruction Tuning: A Representation View / MRT (Liu, Liang, Tang, Lee, Rabbani, Dianat, Rao, Huang, Liu, Wang, Han; ICLR 2025; arXiv 2503.00723v3). UMKC, target: **Cheng Han**
+
+`papers/Re-Imaging_Mutlimoda_Tuning.pdf` (24 pages; the filename has typos, the real title says
+"Re-Imagining"). Bib key `liu2025mrt` (in `umkc/references.bib`). Cheng Han is last and corresponding
+author (UMKC); Yugyung Lee is also UMKC. Liu and Liang are equal-contribution first authors. Code:
+github.com/comeandcode/MRT. Builds directly on **ReFT** (Wu et al. 2024b, `papers/reft.pdf`).
+
+- **What it does (Abstract, Sec. 3.2):** parameter-efficient fine-tuning (PEFT) of a large multimodal
+  model (LLaVA stage-one: CLIP-L vision encoder, linear projector, Vicuna-7B) by editing hidden
+  *representations*, not weights. The whole model is frozen; only small "editors" are trained.
+- **The editor (Eq. 1):** ψ(x) = x + Uᵀ(Wx + b − Ux). U and W are d_l × d_t with d_l ≪ d_t, and U has
+  orthonormal rows. Ux = coordinates of x in the subspace; Wx + b = target coordinates; the difference
+  is mapped back by Uᵀ and added. Only the part of x in the row space of U changes; the orthogonal
+  complement is untouched. Justified by the linear representation hypothesis (concepts are encoded
+  linearly). U is orthogonally initialized (S2).
+- **Where editors go (Sec. 3.2, Fig. 2):** three places. (1) Visual: one editor per CLIP-L layer,
+  applied to *all* visual tokens (except the last layer, since LLaVA uses the second-to-last). (2)
+  Cross-modality: one editor on the projector output. (3) Multimodal: per LLM layer, editors on only
+  the first a (prefix) and last b (suffix) *text* tokens, not the image tokens.
+- **Headline result (Table 1):** 0.03% tunable parameters, MME 1580.40 vs full fine-tuning 1587.26
+  (99.56%) and MixLoRA 1509.61. Beats full fine-tuning on Text-VQA, CIFAR-10, MNIST. Weak on SNLI-VE
+  (33.34, below LoRA's 44.56); the paper admits this and guesses logical entailment needs a task design.
+  Same parameter count as ReFT (0.03%) but MME 1580 vs 1473: the gain is from editing the vision side.
+- **Controllability (Sec. 3.3, 4.3, Table 2):** "Is the object a [class] in the image?" Train three
+  editors (first visual layer, projector, and the single "[class]" token at LLM layer 1), with visual
+  editors acting only on the object's region of interest (RoI). Result: 100% counterfactual rate on 5
+  CIFAR-10 classes (make "cat" always "No", or relabel cat as another class) with 0% effect on other
+  classes. Extended to Text-VQA ("Not sure" for name/color/brand) and to rephrased prompts via a T5-small
+  rephraser (S6). The paper itself links this to adversarial attacks (S10, S11).
+- **Diagnostic details worth knowing:**
+  - Rank (Fig. 4): best is visual rank 6, multimodal rank 4. Not monotone: rank 8/8 gives 1505.
+  - Editing all text tokens instead of prefix+suffix drops MME from 1580 to 1234 (Table S3).
+  - Editing length 4–6 best (Fig. 6); removing the cross-modality editor hurts least (Fig. 6 left).
+  - Depth (Table 3): all layers best; sparse alternate layers (1468) beat the first half (1440) or the
+    latter half (1447). **Inconsistency:** the text says "every even-number layer" but Table 3 says
+    "Odd Layers". Say "every other layer" if you use it.
+  - Loss landscape (Fig. 5): MRT's is flatter than MixLoRA's or M²PT's (two random directions, Li et
+    al. 2018 method). S11 admits there's no standard metric for this.
+  - Inference cost (Table S7): +50% time over the frozen model, vs +12.5% for LoRA, +450% for M²PT.
+- **Stated limitations / future work (S9, S11):** rank is a hand-searched hyperparameter (suggest a
+  small network to pick ranks); controllability as an attack surface; theory of how editing changes
+  attention patterns and gradient flow; "editing all visual representations ... highlights the sparsity
+  of visual information and suggests that broader editing strategies should be explored in the vision
+  domain."
+- **Possible connections (check before using):**
+  1. **Linear algebra / geometry of the editor.** Uᵀ U is an orthogonal projection onto a d_l-dim
+     subspace of R^{d_t}; the edit only acts there. A math student can talk about this for 5 minutes.
+     Curiosity angle: what do the learned subspaces look like across layers or between the visual and
+     text editors, and do they overlap?
+  2. **Flatness and topology / TDA.** Fig. 5 is a 2-D slice through a random plane, and S11 says no
+     standard metric exists. Curiosity, not a claim: whether tools like persistent homology of
+     sublevel sets could describe the landscape more than a 2-D slice. **Careful:** don't propose this
+     as a fix; it's an open question.
+  3. **Transformers background (REU) and YOLOv5 (Hunter).** Weaker; fine as context only.
+  - **Avoid:** saying MRT edits weights or adds layers (it edits activations, model frozen); saying it
+    edits all text tokens (prefix and suffix only); calling it the first representation tuning method
+    (ReFT came first; MRT claims first *multimodal* one).
+- **5-minute interview test:** (1) derive what Eq. 1 does to the parts of x inside and outside the
+  subspace; (2) why LLaVA's visual tokens aren't edited inside the LLM; (3) how ReFT differs (text
+  only); (4) the controllability setup and why 100% with 0% side effects is notable; (5) what a flat
+  loss landscape is supposed to mean for generalization.
